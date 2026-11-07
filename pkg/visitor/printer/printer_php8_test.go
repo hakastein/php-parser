@@ -14,7 +14,7 @@ import (
 	"gotest.tools/assert"
 )
 
-func ExamplePrinterPHP8() {
+func ExampleNewPrinter_php8() {
 	src := `<?php
 
 namespace Foo;

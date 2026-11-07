@@ -678,3 +678,44 @@ $x instanceof Enum;
 
 	suite.Run()
 }
+
+func TestEnumCaseSemiReservedName(t *testing.T) {
+	suite := tester.NewParserDumpTestSuite(t)
+	suite.UsePHP8()
+	suite.Code = `<?php
+enum Foo {
+	case Default;
+	case List;
+	case Public;
+}
+`
+
+	suite.Expected = `&ast.Root{
+	Stmts: []ast.Vertex{
+		&ast.StmtEnum{
+			Name: &ast.Identifier{
+				Val: []byte("Foo"),
+			},
+			Stmts: []ast.Vertex{
+				&ast.EnumCase{
+					Name: &ast.Identifier{
+						Val: []byte("Default"),
+					},
+				},
+				&ast.EnumCase{
+					Name: &ast.Identifier{
+						Val: []byte("List"),
+					},
+				},
+				&ast.EnumCase{
+					Name: &ast.Identifier{
+						Val: []byte("Public"),
+					},
+				},
+			},
+		},
+	},
+},`
+
+	suite.Run()
+}

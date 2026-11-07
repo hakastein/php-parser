@@ -86,6 +86,31 @@ func (n *Parameter) GetPosition() *position.Position {
 	return n.Position
 }
 
+// PropertyHook node
+type PropertyHook struct {
+	Position            *position.Position
+	AttrGroups          []Vertex
+	Modifiers           []Vertex
+	AmpersandTkn        *token.Token
+	Name                Vertex
+	OpenParenthesisTkn  *token.Token
+	Params              []Vertex
+	SeparatorTkns       []*token.Token
+	CloseParenthesisTkn *token.Token
+	DoubleArrowTkn      *token.Token
+	Expr                Vertex
+	SemiColonTkn        *token.Token
+	Stmt                Vertex
+}
+
+func (n *PropertyHook) Accept(v Visitor) {
+	v.PropertyHook(n)
+}
+
+func (n *PropertyHook) GetPosition() *position.Position {
+	return n.Position
+}
+
 // Identifier node
 type Identifier struct {
 	Position      *position.Position
@@ -430,6 +455,7 @@ type StmtClassConstList struct {
 	AttrGroups    []Vertex
 	Modifiers     []Vertex
 	ConstTkn      *token.Token
+	Type          Vertex
 	Consts        []Vertex
 	SeparatorTkns []*token.Token
 	SemiColonTkn  *token.Token
@@ -471,6 +497,7 @@ func (n *StmtClassMethod) GetPosition() *position.Position {
 // StmtConstList node
 type StmtConstList struct {
 	Position      *position.Position
+	AttrGroups    []Vertex
 	ConstTkn      *token.Token
 	Consts        []Vertex
 	SeparatorTkns []*token.Token
@@ -915,13 +942,16 @@ func (n *StmtProperty) GetPosition() *position.Position {
 
 // StmtPropertyList node
 type StmtPropertyList struct {
-	Position      *position.Position
-	AttrGroups    []Vertex
-	Modifiers     []Vertex
-	Type          Vertex
-	Props         []Vertex
-	SeparatorTkns []*token.Token
-	SemiColonTkn  *token.Token
+	Position             *position.Position
+	AttrGroups           []Vertex
+	Modifiers            []Vertex
+	Type                 Vertex
+	Props                []Vertex
+	SeparatorTkns        []*token.Token
+	OpenCurlyBracketTkn  *token.Token
+	Hooks                []Vertex
+	CloseCurlyBracketTkn *token.Token
+	SemiColonTkn         *token.Token
 }
 
 func (n *StmtPropertyList) Accept(v Visitor) {

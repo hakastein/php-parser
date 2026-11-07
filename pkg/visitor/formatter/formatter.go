@@ -189,6 +189,47 @@ func (f *formatter) Parameter(n *ast.Parameter) {
 	}
 }
 
+func (f *formatter) PropertyHook(n *ast.PropertyHook) {
+	for _, m := range n.AttrGroups {
+		m.Accept(f)
+		f.addFreeFloating(token.T_WHITESPACE, []byte(" "))
+	}
+	for _, m := range n.Modifiers {
+		m.Accept(f)
+		f.addFreeFloating(token.T_WHITESPACE, []byte(" "))
+	}
+
+	if n.AmpersandTkn != nil {
+		n.AmpersandTkn = f.newToken('&', []byte("&"))
+	}
+
+	n.Name.Accept(f)
+
+	if n.OpenParenthesisTkn != nil {
+		n.OpenParenthesisTkn = f.newToken('(', []byte("("))
+
+		n.SeparatorTkns = nil
+		if len(n.Params) > 0 {
+			n.SeparatorTkns = f.formatList(n.Params, ',')
+		}
+
+		n.CloseParenthesisTkn = f.newToken(')', []byte(")"))
+	}
+
+	if n.Expr != nil {
+		f.addFreeFloating(token.T_WHITESPACE, []byte(" "))
+		n.DoubleArrowTkn = f.newToken(token.T_DOUBLE_ARROW, []byte("=>"))
+		f.addFreeFloating(token.T_WHITESPACE, []byte(" "))
+		n.Expr.Accept(f)
+		n.SemiColonTkn = f.newSemicolonTkn()
+		return
+	}
+
+	if _, ok := n.Stmt.(*ast.StmtStmtList); ok {
+		f.addFreeFloating(token.T_WHITESPACE, []byte(" "))
+	}
+	n.Stmt.Accept(f)
+}
 func (f *formatter) Identifier(n *ast.Identifier) {
 	if n.IdentifierTkn == nil {
 		n.IdentifierTkn = f.newToken(token.T_STRING, n.Value)
@@ -443,6 +484,11 @@ func (f *formatter) StmtClassConstList(n *ast.StmtClassConstList) {
 	n.ConstTkn = f.newToken(token.T_CONST, []byte("const"))
 	f.addFreeFloating(token.T_WHITESPACE, []byte(" "))
 
+	if n.Type != nil {
+		n.Type.Accept(f)
+		f.addFreeFloating(token.T_WHITESPACE, []byte(" "))
+	}
+
 	n.SeparatorTkns = f.formatList(n.Consts, ',')
 
 	n.SemiColonTkn = f.newSemicolonTkn()
@@ -484,6 +530,10 @@ func (f *formatter) StmtClassMethod(n *ast.StmtClassMethod) {
 }
 
 func (f *formatter) StmtConstList(n *ast.StmtConstList) {
+	for _, m := range n.AttrGroups {
+		m.Accept(f)
+		f.addFreeFloating(token.T_WHITESPACE, []byte("\n"))
+	}
 	n.ConstTkn = f.newToken(token.T_CONST, []byte("const"))
 	f.addFreeFloating(token.T_WHITESPACE, []byte(" "))
 
@@ -879,6 +929,18 @@ func (f *formatter) StmtPropertyList(n *ast.StmtPropertyList) {
 	}
 
 	n.SeparatorTkns = f.formatList(n.Props, ',')
+
+	if n.Hooks != nil {
+		f.addFreeFloating(token.T_WHITESPACE, []byte(" "))
+		n.OpenCurlyBracketTkn = f.newToken('{', []byte("{"))
+		f.indent++
+		f.formatStmts(&n.Hooks)
+		f.indent--
+		f.addFreeFloating(token.T_WHITESPACE, []byte("\n"))
+		f.addIndent()
+		n.CloseCurlyBracketTkn = f.newToken('}', []byte("}"))
+		return
+	}
 
 	n.SemiColonTkn = f.newSemicolonTkn()
 }

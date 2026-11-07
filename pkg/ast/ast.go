@@ -11,6 +11,7 @@ type Visitor interface {
 	Root(n *Root)
 	Nullable(n *Nullable)
 	Parameter(n *Parameter)
+	PropertyHook(n *PropertyHook)
 	Identifier(n *Identifier)
 	Argument(n *Argument)
 	MatchArm(n *MatchArm)

@@ -133,3 +133,9 @@ Enum::class;
 $x instanceof Enum;
 `)
 }
+
+func TestEnumCaseSemiReservedNamePHP81(t *testing.T) {
+	tester.NewParserPrintTestSuite(t).UsePHP8().Run(`<?php
+enum Foo { case Default; case List = 1; }
+`)
+}

@@ -164,6 +164,9 @@ import (
 %token <token> T_ENUM
 %token <token> T_AMPERSAND_FOLLOWED_BY_VAR_OR_VARARG
 %token <token> T_AMPERSAND_NOT_FOLLOWED_BY_VAR_OR_VARARG
+%token <token> T_PUBLIC_SET
+%token <token> T_PROTECTED_SET
+%token <token> T_PRIVATE_SET
 %token <token> '"'
 %token <token> '`'
 %token <token> '{'
@@ -233,7 +236,7 @@ import (
 
 %type <token> reserved_non_modifiers
 %type <token> semi_reserved
-%type <token> identifier identifier_ex
+%type <token> identifier identifier_ex function_name class_const_name
 %type <token> plain_variable optional_plain_variable
 %type <token> optional_comma
 %type <token> case_separator
@@ -249,7 +252,7 @@ import (
 %type <node> parameter argument expr_without_variable global_var_list global_var
 %type <node> static_var_list static_var class_statement trait_adaptation trait_precedence trait_alias
 %type <node> absolute_trait_method_reference trait_method_reference property echo_expr
-%type <node> new_expr anonymous_class class_name class_name_or_var class_name_reference simple_variable
+%type <node> new_expr new_dereferencable anonymous_class class_name class_name_or_var class_name_reference simple_variable
 %type <node> internal_functions_in_yacc non_empty_array_pair_list array_pair_list
 %type <node> exit_expr scalar lexical_var function_call member_name property_name
 %type <node> constant class_constant
@@ -262,7 +265,7 @@ import (
 %type <node> group_use_declaration inline_use_declaration
 %type <node> use_declaration unprefixed_use_declaration non_empty_unprefixed_use_declarations
 %type <node> unprefixed_use_declarations non_empty_inline_use_declarations inline_use_declarations use_declarations
-%type <node> class_const_decl
+%type <node> class_const_decl property_variable property_hook property_hook_parameters
 %type <node> namespace_name namespace_declaration_name legacy_namespace_name
 %type <node> alt_if_stmt_without_else
 %type <node> array_pair possible_array_pair
@@ -298,7 +301,7 @@ import (
 %type <list> encaps_list backticks_expr
 %type <list> case_list trait_adaptation_list
 %type <list> top_statement_list
-%type <list> inner_statement_list class_statement_list
+%type <list> inner_statement_list class_statement_list property_hook_list
 %type <list> method_modifiers variable_modifiers
 %type <list> optional_property_modifiers
 %type <list> non_empty_member_modifiers class_modifiers optional_class_modifiers
@@ -351,6 +354,13 @@ identifier:
 
 identifier_ex:
         identifier      { $$ = $1 }
+    |   semi_reserved   { $$ = $1 }
+;
+
+/* identifier_ex without the identifier rule: after `const` a T_STRING is a class constant name or a type name, and
+   a state of its own keeps LALR from merging their lookaheads with those of labels and trait adaptations */
+class_const_name:
+        T_STRING        { $$ = $1 }
     |   semi_reserved   { $$ = $1 }
 ;
 
@@ -465,6 +475,17 @@ top_statement:
                     Consts:        $2.(*ParserSeparatedList).Items,
                     SeparatorTkns: $2.(*ParserSeparatedList).SeparatorTkns,
                     SemiColonTkn:  $3,
+                }
+            }
+    |   attributes T_CONST const_list ';'
+            {
+                $$ = &ast.StmtConstList{
+                    Position: yylex.(*Parser).builder.Pos.NewNodeListTokenPosition($1, $4),
+                    AttrGroups:    $1,
+                    ConstTkn:      $2,
+                    Consts:        $3.(*ParserSeparatedList).Items,
+                    SeparatorTkns: $3.(*ParserSeparatedList).SeparatorTkns,
+                    SemiColonTkn:  $4,
                 }
             }
 ;
@@ -848,11 +869,18 @@ unset_variable:
 ;
 
 function_declaration_statement:
-        T_FUNCTION optional_ref identifier '(' parameter_list ')' optional_return_type '{' inner_statement_list '}'
+        T_FUNCTION optional_ref function_name '(' parameter_list ')' optional_return_type '{' inner_statement_list '}'
             { $$ = yylex.(*Parser).builder.NewFunction(nil, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10) }
     |   attributes
-        T_FUNCTION optional_ref identifier '(' parameter_list ')' optional_return_type '{' inner_statement_list '}'
+        T_FUNCTION optional_ref function_name '(' parameter_list ')' optional_return_type '{' inner_statement_list '}'
             { $$ = yylex.(*Parser).builder.NewFunction($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) }
+;
+
+/* `exit`, `die` and `clone` name functions in stubs of the standard library */
+function_name:
+        identifier      { $$ = $1 }
+    |   T_EXIT          { $$ = $1 }
+    |   T_CLONE         { $$ = $1 }
 ;
 
 optional_ref:
@@ -1298,6 +1326,9 @@ property_modifier:
     |   T_PROTECTED               { $$ = yylex.(*Parser).builder.NewIdentifier($1) }
     |   T_PRIVATE                 { $$ = yylex.(*Parser).builder.NewIdentifier($1) }
     |   T_READONLY                { $$ = yylex.(*Parser).builder.NewIdentifier($1) }
+    |   T_PUBLIC_SET              { $$ = yylex.(*Parser).builder.NewIdentifier($1) }
+    |   T_PROTECTED_SET           { $$ = yylex.(*Parser).builder.NewIdentifier($1) }
+    |   T_PRIVATE_SET             { $$ = yylex.(*Parser).builder.NewIdentifier($1) }
 ;
 
 parameter:
@@ -1465,9 +1496,15 @@ class_statement_list:
 
 class_statement:
         optional_attributes variable_modifiers optional_type_without_static property_list ';'
-            { $$ = yylex.(*Parser).builder.NewPropertyList($1, $2, $3, $4, $5) }
+            { $$ = yylex.(*Parser).builder.NewPropertyList($1, $2, $3, $4, nil, nil, nil, $5) }
+    /* shortcut: a property with hooks has no default value, `= expr {` collides with the `{` offset rule of
+       callable_variable; drop that rule to accept one */
+    |   optional_attributes variable_modifiers optional_type_without_static property_variable '{' property_hook_list '}'
+            { $$ = yylex.(*Parser).builder.NewPropertyList($1, $2, $3, yylex.(*Parser).builder.NewSeparatedList($4), $5, $6, $7, nil) }
     |   optional_attributes method_modifiers T_CONST class_const_list ';'
-            { $$ = yylex.(*Parser).builder.NewClassConstList($1, $2, $3, $4, $5) }
+            { $$ = yylex.(*Parser).builder.NewClassConstList($1, $2, $3, nil, $4, $5) }
+    |   optional_attributes method_modifiers T_CONST type_expr class_const_list ';'
+            { $$ = yylex.(*Parser).builder.NewClassConstList($1, $2, $3, $4, $5, $6) }
     |   optional_attributes method_modifiers T_FUNCTION optional_ref identifier_ex '(' parameter_list ')' optional_return_type method_body
             { $$ = yylex.(*Parser).builder.NewClassMethod($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) }
     |   T_USE name_list trait_adaptations
@@ -1490,7 +1527,7 @@ class_statement:
 
                 $$ = traitUse
             }
-    |   optional_attributes T_CASE identifier enum_case_expr ';'
+    |   optional_attributes T_CASE identifier_ex enum_case_expr ';'
             { $$ = yylex.(*Parser).builder.NewEnumCase($1, $2, $3, $4, $5) }
 ;
 
@@ -1697,6 +1734,9 @@ member_modifier:
     |   T_ABSTRACT                 { $$ = yylex.(*Parser).builder.NewIdentifier($1) }
     |   T_FINAL                    { $$ = yylex.(*Parser).builder.NewIdentifier($1) }
     |   T_READONLY                 { $$ = yylex.(*Parser).builder.NewIdentifier($1) }
+    |   T_PUBLIC_SET               { $$ = yylex.(*Parser).builder.NewIdentifier($1) }
+    |   T_PROTECTED_SET            { $$ = yylex.(*Parser).builder.NewIdentifier($1) }
+    |   T_PRIVATE_SET              { $$ = yylex.(*Parser).builder.NewIdentifier($1) }
 ;
 
 property_list:
@@ -1705,21 +1745,8 @@ property_list:
 ;
 
 property:
-        plain_variable backup_doc_comment
-            {
-                $$ = &ast.StmtProperty{
-                    Position: yylex.(*Parser).builder.Pos.NewTokenPosition($1),
-                    Var: &ast.ExprVariable{
-                        Position: yylex.(*Parser).builder.Pos.NewTokenPosition($1),
-                        Name: &ast.Identifier{
-                            Position: yylex.(*Parser).builder.Pos.NewTokenPosition($1),
-                            IdentifierTkn: $1,
-                            Value:         $1.Value,
-                        },
-                    },
-                    Expr: nil,
-                }
-            }
+        property_variable
+            { $$ = $1 }
     |   plain_variable '=' expr backup_doc_comment
             {
                 $$ = &ast.StmtProperty{
@@ -1738,13 +1765,57 @@ property:
             }
 ;
 
+property_variable:
+        plain_variable backup_doc_comment
+            {
+                $$ = &ast.StmtProperty{
+                    Position: yylex.(*Parser).builder.Pos.NewTokenPosition($1),
+                    Var: &ast.ExprVariable{
+                        Position: yylex.(*Parser).builder.Pos.NewTokenPosition($1),
+                        Name: &ast.Identifier{
+                            Position: yylex.(*Parser).builder.Pos.NewTokenPosition($1),
+                            IdentifierTkn: $1,
+                            Value:         $1.Value,
+                        },
+                    },
+                    Expr: nil,
+                }
+            }
+;
+
+property_hook_list:
+        /* empty */                      { $$ = []ast.Vertex{} }
+    |   property_hook_list property_hook { $$ = append($1, $2) }
+;
+
+property_hook:
+        optional_attributes method_modifiers optional_ref identifier property_hook_parameters method_body
+            { $$ = yylex.(*Parser).builder.NewPropertyHook($1, $2, $3, $4, $5, nil, nil, nil, $6) }
+    |   optional_attributes method_modifiers optional_ref identifier property_hook_parameters T_DOUBLE_ARROW expr ';'
+            { $$ = yylex.(*Parser).builder.NewPropertyHook($1, $2, $3, $4, $5, $6, $7, $8, nil) }
+;
+
+property_hook_parameters:
+        /* empty */
+            { $$ = nil }
+    |   '(' parameter_list ')'
+            {
+                $$ = &ParserBrackets{
+                    Position: yylex.(*Parser).builder.Pos.NewTokensPosition($1, $3),
+                    OpenBracketTkn:  $1,
+                    Child:           $2,
+                    CloseBracketTkn: $3,
+                }
+            }
+;
+
 class_const_list:
         class_const_list ',' class_const_decl { $$ = yylex.(*Parser).builder.AppendToSeparatedList($1, $2, $3) }
     |   class_const_decl                      { $$ = yylex.(*Parser).builder.NewSeparatedList($1) }
 ;
 
 class_const_decl:
-        identifier_ex '=' expr backup_doc_comment
+        class_const_name '=' expr backup_doc_comment
             {
                 $$ = &ast.StmtConstant{
                     Position: yylex.(*Parser).builder.Pos.NewTokenNodePosition($1, $3),
@@ -1806,30 +1877,37 @@ non_empty_for_exprs:
 ;
 
 anonymous_class:
-        optional_attributes
+        optional_attributes optional_class_modifiers
         T_CLASS ctor_arguments extends_from implements_list '{' class_statement_list '}'
-            { $$ = yylex.(*Parser).builder.NewAnonClass($1, $2, $3, $4, $5, $6, $7, $8) }
+            { $$ = yylex.(*Parser).builder.NewAnonClass($1, $2, $3, $4, $5, $6, $7, $8, $9) }
 ;
 
 new_expr:
-        T_NEW class_name_reference ctor_arguments
+        new_dereferencable
             {
-                if $3 != nil {
-                    $$ = &ast.ExprNew{
-                        Position: yylex.(*Parser).builder.Pos.NewTokenNodePosition($1, $3),
-                        NewTkn:              $1,
-                        Class:               $2,
-                        OpenParenthesisTkn:  $3.(*ArgumentList).OpenParenthesisTkn,
-                        Args:                $3.(*ArgumentList).Arguments,
-                        SeparatorTkns:       $3.(*ArgumentList).SeparatorTkns,
-                        CloseParenthesisTkn: $3.(*ArgumentList).CloseParenthesisTkn,
-                    }
-                } else {
-                    $$ = &ast.ExprNew{
-                        Position: yylex.(*Parser).builder.Pos.NewTokenNodePosition($1, $2),
-                        NewTkn: $1,
-                        Class:  $2,
-                    }
+                $$ = $1
+            }
+    |   T_NEW class_name_reference
+            {
+                $$ = &ast.ExprNew{
+                    Position: yylex.(*Parser).builder.Pos.NewTokenNodePosition($1, $2),
+                    NewTkn: $1,
+                    Class:  $2,
+                }
+            }
+;
+
+new_dereferencable:
+        T_NEW class_name_reference argument_list
+            {
+                $$ = &ast.ExprNew{
+                    Position: yylex.(*Parser).builder.Pos.NewTokenNodePosition($1, $3),
+                    NewTkn:              $1,
+                    Class:               $2,
+                    OpenParenthesisTkn:  $3.(*ArgumentList).OpenParenthesisTkn,
+                    Args:                $3.(*ArgumentList).Arguments,
+                    SeparatorTkns:       $3.(*ArgumentList).SeparatorTkns,
+                    CloseParenthesisTkn: $3.(*ArgumentList).CloseParenthesisTkn,
                 }
             }
     |   T_NEW anonymous_class
@@ -2928,6 +3006,7 @@ fully_dereferencable:
     |   '(' expr ')'          { $$ = yylex.(*Parser).builder.NewBracket($1, $2, $3) }
     |   dereferencable_scalar { $$ = $1 }
     | class_constant          { $$ = $1 }
+    | new_dereferencable      { $$ = $1 }
 ;
 
 array_object_dereferencable:
@@ -2939,6 +3018,7 @@ callable_expr:
         callable_variable     { $$ = $1 }
     |   '(' expr ')'          { $$ = yylex.(*Parser).builder.NewBracket($1, $2, $3) }
     |   dereferencable_scalar { $$ = $1 }
+    |   new_dereferencable    { $$ = $1 }
 ;
 
 callable_variable:

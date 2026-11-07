@@ -206,6 +206,27 @@ func (v *Dumper) Parameter(n *ast.Parameter) {
 	v.print(v.indent, "},\n")
 }
 
+func (v *Dumper) PropertyHook(n *ast.PropertyHook) {
+	v.print(0, "&ast.PropertyHook{\n")
+	v.indent++
+
+	v.dumpPosition(n.Position)
+	v.dumpVertexList("AttrGroups", n.AttrGroups)
+	v.dumpVertexList("Modifiers", n.Modifiers)
+	v.dumpToken("AmpersandTkn", n.AmpersandTkn)
+	v.dumpVertex("Name", n.Name)
+	v.dumpToken("OpenParenthesisTkn", n.OpenParenthesisTkn)
+	v.dumpVertexList("Params", n.Params)
+	v.dumpTokenList("SeparatorTkns", n.SeparatorTkns)
+	v.dumpToken("CloseParenthesisTkn", n.CloseParenthesisTkn)
+	v.dumpToken("DoubleArrowTkn", n.DoubleArrowTkn)
+	v.dumpVertex("Expr", n.Expr)
+	v.dumpToken("SemiColonTkn", n.SemiColonTkn)
+	v.dumpVertex("Stmt", n.Stmt)
+
+	v.indent--
+	v.print(v.indent, "},\n")
+}
 func (v *Dumper) Identifier(n *ast.Identifier) {
 	v.print(0, "&ast.Identifier{\n")
 	v.indent++
@@ -418,6 +439,7 @@ func (v *Dumper) StmtClassConstList(n *ast.StmtClassConstList) {
 	v.dumpVertexList("AttrGroups", n.AttrGroups)
 	v.dumpVertexList("Modifiers", n.Modifiers)
 	v.dumpToken("ConstTkn", n.ConstTkn)
+	v.dumpVertex("Type", n.Type)
 	v.dumpVertexList("Consts", n.Consts)
 	v.dumpTokenList("SeparatorTkns", n.SeparatorTkns)
 	v.dumpToken("SemiColonTkn", n.SemiColonTkn)
@@ -453,6 +475,7 @@ func (v *Dumper) StmtConstList(n *ast.StmtConstList) {
 	v.indent++
 
 	v.dumpPosition(n.Position)
+	v.dumpVertexList("AttrGroups", n.AttrGroups)
 	v.dumpToken("ConstTkn", n.ConstTkn)
 	v.dumpVertexList("Consts", n.Consts)
 	v.dumpTokenList("SeparatorTkns", n.SeparatorTkns)
@@ -832,6 +855,9 @@ func (v *Dumper) StmtPropertyList(n *ast.StmtPropertyList) {
 	v.dumpVertex("Type", n.Type)
 	v.dumpVertexList("Props", n.Props)
 	v.dumpTokenList("SeparatorTkns", n.SeparatorTkns)
+	v.dumpToken("OpenCurlyBracketTkn", n.OpenCurlyBracketTkn)
+	v.dumpVertexList("Hooks", n.Hooks)
+	v.dumpToken("CloseCurlyBracketTkn", n.CloseCurlyBracketTkn)
 	v.dumpToken("SemiColonTkn", n.SemiColonTkn)
 
 	v.indent--

@@ -156,6 +156,19 @@ func (p *printer) Parameter(n *ast.Parameter) {
 	p.printNode(n.DefaultValue)
 }
 
+func (p *printer) PropertyHook(n *ast.PropertyHook) {
+	p.printList(n.AttrGroups)
+	p.printList(n.Modifiers)
+	p.printToken(n.AmpersandTkn, nil)
+	p.printNode(n.Name)
+	p.printToken(n.OpenParenthesisTkn, p.ifNodeList(n.Params, []byte("(")))
+	p.printSeparatedList(n.Params, n.SeparatorTkns, []byte(","))
+	p.printToken(n.CloseParenthesisTkn, p.ifNodeList(n.Params, []byte(")")))
+	p.printToken(n.DoubleArrowTkn, p.ifNode(n.Expr, []byte("=>")))
+	p.printNode(n.Expr)
+	p.printToken(n.SemiColonTkn, p.ifNode(n.Expr, []byte(";")))
+	p.printNode(n.Stmt)
+}
 func (p *printer) Identifier(n *ast.Identifier) {
 	p.printToken(n.IdentifierTkn, n.Value)
 }
@@ -264,6 +277,7 @@ func (p *printer) StmtClassConstList(n *ast.StmtClassConstList) {
 	p.printList(n.AttrGroups)
 	p.printList(n.Modifiers)
 	p.printToken(n.ConstTkn, []byte("const"))
+	p.printNode(n.Type)
 	p.printSeparatedList(n.Consts, n.SeparatorTkns, []byte(","))
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
@@ -283,6 +297,7 @@ func (p *printer) StmtClassMethod(n *ast.StmtClassMethod) {
 }
 
 func (p *printer) StmtConstList(n *ast.StmtConstList) {
+	p.printList(n.AttrGroups)
 	p.printToken(n.ConstTkn, []byte("const"))
 	p.printSeparatedList(n.Consts, n.SeparatorTkns, []byte(","))
 	p.printToken(n.SemiColonTkn, []byte(";"))
@@ -525,7 +540,10 @@ func (p *printer) StmtPropertyList(n *ast.StmtPropertyList) {
 	p.printList(n.Modifiers)
 	p.printNode(n.Type)
 	p.printSeparatedList(n.Props, n.SeparatorTkns, []byte(","))
-	p.printToken(n.SemiColonTkn, []byte(";"))
+	p.printToken(n.OpenCurlyBracketTkn, p.ifNodeList(n.Hooks, []byte("{")))
+	p.printList(n.Hooks)
+	p.printToken(n.CloseCurlyBracketTkn, p.ifNodeList(n.Hooks, []byte("}")))
+	p.printToken(n.SemiColonTkn, p.ifNotNodeList(n.Hooks, []byte(";")))
 }
 
 func (p *printer) StmtReturn(n *ast.StmtReturn) {

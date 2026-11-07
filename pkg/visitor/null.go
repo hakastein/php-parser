@@ -34,6 +34,9 @@ func (v *Null) Parameter(_ *ast.Parameter) {
 	// do nothing
 }
 
+func (v *Null) PropertyHook(_ *ast.PropertyHook) {
+	// do nothing
+}
 func (v *Null) Identifier(_ *ast.Identifier) {
 	// do nothing
 }

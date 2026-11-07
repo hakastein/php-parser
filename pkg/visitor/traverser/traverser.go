@@ -50,6 +50,22 @@ func (t *Traverser) Parameter(n *ast.Parameter) {
 	t.Traverse(n.DefaultValue)
 }
 
+func (t *Traverser) PropertyHook(n *ast.PropertyHook) {
+	n.Accept(t.v)
+
+	for _, nn := range n.AttrGroups {
+		nn.Accept(t)
+	}
+	for _, nn := range n.Modifiers {
+		nn.Accept(t)
+	}
+	t.Traverse(n.Name)
+	for _, nn := range n.Params {
+		nn.Accept(t)
+	}
+	t.Traverse(n.Expr)
+	t.Traverse(n.Stmt)
+}
 func (t *Traverser) Identifier(n *ast.Identifier) {
 	n.Accept(t.v)
 }
@@ -188,6 +204,7 @@ func (t *Traverser) StmtClassConstList(n *ast.StmtClassConstList) {
 	for _, nn := range n.Modifiers {
 		nn.Accept(t)
 	}
+	t.Traverse(n.Type)
 	for _, nn := range n.Consts {
 		nn.Accept(t)
 	}
@@ -213,6 +230,9 @@ func (t *Traverser) StmtClassMethod(n *ast.StmtClassMethod) {
 func (t *Traverser) StmtConstList(n *ast.StmtConstList) {
 	n.Accept(t.v)
 
+	for _, nn := range n.AttrGroups {
+		nn.Accept(t)
+	}
 	for _, nn := range n.Consts {
 		nn.Accept(t)
 	}
@@ -415,6 +435,9 @@ func (t *Traverser) StmtPropertyList(n *ast.StmtPropertyList) {
 	}
 	t.Traverse(n.Type)
 	for _, nn := range n.Props {
+		nn.Accept(t)
+	}
+	for _, nn := range n.Hooks {
 		nn.Accept(t)
 	}
 }

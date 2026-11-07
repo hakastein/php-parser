@@ -1080,6 +1080,7 @@ func (b *Builder) NewClass(
 
 func (b *Builder) NewAnonClass(
 	AttrGroups []ast.Vertex,
+	Modifiers []ast.Vertex,
 	ClassTkn *token.Token,
 
 	ArgList ast.Vertex,
@@ -1093,7 +1094,7 @@ func (b *Builder) NewAnonClass(
 ) *ast.StmtClass {
 	class := b.NewClass(
 		AttrGroups,
-		nil, // Modifiers
+		Modifiers,
 		ClassTkn,
 		nil, // Name
 		ExtendsFrom,
@@ -1321,33 +1322,101 @@ func (b *Builder) NewPropertyList(
 	Modifiers []ast.Vertex,
 	Type ast.Vertex,
 	PropsList ast.Vertex,
+	OpenCurlyBracketTkn *token.Token,
+	Hooks []ast.Vertex,
+	CloseCurlyBracketTkn *token.Token,
 	SemiColonTkn *token.Token,
 ) *ast.StmtPropertyList {
 	props, sepTkns := b.SeparatedListItems(PropsList)
 
+	// a property with hooks ends with them, without a semicolon
+	endTkn := SemiColonTkn
+	if CloseCurlyBracketTkn != nil {
+		endTkn = CloseCurlyBracketTkn
+	}
+
 	var pos *position2.Position
 
 	if AttrGroups != nil {
-		pos = b.Pos.NewNodeListTokenPosition(AttrGroups, SemiColonTkn)
+		pos = b.Pos.NewNodeListTokenPosition(AttrGroups, endTkn)
 	} else {
-		pos = b.Pos.NewNodeListTokenPosition(Modifiers, SemiColonTkn)
+		pos = b.Pos.NewNodeListTokenPosition(Modifiers, endTkn)
 	}
 
 	return &ast.StmtPropertyList{
-		Position:      pos,
-		AttrGroups:    AttrGroups,
-		Modifiers:     Modifiers,
-		Type:          Type,
-		Props:         props,
-		SeparatorTkns: sepTkns,
-		SemiColonTkn:  SemiColonTkn,
+		Position:             pos,
+		AttrGroups:           AttrGroups,
+		Modifiers:            Modifiers,
+		Type:                 Type,
+		Props:                props,
+		SeparatorTkns:        sepTkns,
+		OpenCurlyBracketTkn:  OpenCurlyBracketTkn,
+		Hooks:                Hooks,
+		CloseCurlyBracketTkn: CloseCurlyBracketTkn,
+		SemiColonTkn:         SemiColonTkn,
 	}
+}
+
+func (b *Builder) NewPropertyHook(
+	AttrGroups []ast.Vertex,
+	Modifiers []ast.Vertex,
+	AmpersandTkn *token.Token,
+	Name *token.Token,
+	Params ast.Vertex,
+	DoubleArrowTkn *token.Token,
+	Expr ast.Vertex,
+	SemiColonTkn *token.Token,
+	Stmt ast.Vertex,
+) *ast.PropertyHook {
+	hook := &ast.PropertyHook{
+		AttrGroups:   AttrGroups,
+		Modifiers:    Modifiers,
+		AmpersandTkn: AmpersandTkn,
+		Name: &ast.Identifier{
+			Position:      b.Pos.NewTokenPosition(Name),
+			IdentifierTkn: Name,
+			Value:         Name.Value,
+		},
+		DoubleArrowTkn: DoubleArrowTkn,
+		Expr:           Expr,
+		SemiColonTkn:   SemiColonTkn,
+		Stmt:           Stmt,
+	}
+
+	if brackets, ok := Params.(*ParserBrackets); ok {
+		hook.OpenParenthesisTkn = brackets.OpenBracketTkn
+		hook.Params, hook.SeparatorTkns = b.SeparatedListItems(brackets.Child)
+		hook.CloseParenthesisTkn = brackets.CloseBracketTkn
+	}
+
+	startList := AttrGroups
+	if startList == nil {
+		startList = Modifiers
+	}
+	startTkn := AmpersandTkn
+	if startTkn == nil {
+		startTkn = Name
+	}
+
+	switch {
+	case startList != nil && Stmt != nil:
+		hook.Position = b.Pos.NewNodeListNodePosition(startList, Stmt)
+	case startList != nil:
+		hook.Position = b.Pos.NewNodeListTokenPosition(startList, SemiColonTkn)
+	case Stmt != nil:
+		hook.Position = b.Pos.NewTokenNodePosition(startTkn, Stmt)
+	default:
+		hook.Position = b.Pos.NewTokensPosition(startTkn, SemiColonTkn)
+	}
+
+	return hook
 }
 
 func (b *Builder) NewClassConstList(
 	AttrGroups []ast.Vertex,
 	Modifiers []ast.Vertex,
 	ConstTkn *token.Token,
+	Type ast.Vertex,
 	ConstList ast.Vertex,
 	SemiColonTkn *token.Token,
 ) *ast.StmtClassConstList {
@@ -1366,6 +1435,7 @@ func (b *Builder) NewClassConstList(
 		AttrGroups:    AttrGroups,
 		Modifiers:     Modifiers,
 		ConstTkn:      ConstTkn,
+		Type:          Type,
 		Consts:        consts,
 		SeparatorTkns: sepTkns,
 		SemiColonTkn:  SemiColonTkn,

@@ -1,9 +1,10 @@
 package nsresolver_test
 
 import (
+	"testing"
+
 	"github.com/VKCOM/php-parser/pkg/visitor/nsresolver"
 	"github.com/VKCOM/php-parser/pkg/visitor/traverser"
-	"testing"
 
 	"gotest.tools/assert"
 
@@ -971,6 +972,42 @@ func TestResolvePropertyTypeName(t *testing.T) {
 		nameRelative:       "Foo\\A\\B",
 		nameFullyQualified: "A\\B",
 		classNode:          "Foo\\Bar",
+	}
+
+	nsResolver := nsresolver.NewNamespaceResolver()
+	traverser.NewTraverser(nsResolver).Traverse(stmts)
+
+	assert.DeepEqual(t, expected, nsResolver.ResolvedNames)
+}
+
+func TestResolveClassConstTypeName(t *testing.T) {
+	nameSimple := &ast.Name{Parts: []ast.Vertex{&ast.NamePart{Value: []byte("A")}}}
+
+	classNode := &ast.StmtClass{
+		Name: &ast.Identifier{Value: []byte("Bar")},
+		Stmts: []ast.Vertex{
+			&ast.StmtClassConstList{
+				Type: nameSimple,
+			},
+		},
+	}
+
+	stmts := &ast.StmtStmtList{
+		Stmts: []ast.Vertex{
+			&ast.StmtNamespace{
+				Name: &ast.Name{
+					Parts: []ast.Vertex{
+						&ast.NamePart{Value: []byte("Foo")},
+					},
+				},
+			},
+			classNode,
+		},
+	}
+
+	expected := map[ast.Vertex]string{
+		nameSimple: "Foo\\A",
+		classNode:  "Foo\\Bar",
 	}
 
 	nsResolver := nsresolver.NewNamespaceResolver()

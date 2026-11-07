@@ -268,6 +268,9 @@ func (lex *Lexer) Lex() *token.Token {
             'public'i                         => {lex.setTokenPosition(tkn); tok = token.T_PUBLIC; fbreak;};
             'print'i                          => {lex.setTokenPosition(tkn); tok = token.T_PRINT; fbreak;};
             'protected'i                      => {lex.setTokenPosition(tkn); tok = token.T_PROTECTED; fbreak;};
+            'public(set)'i                    => {lex.setTokenPosition(tkn); tok = token.T_PUBLIC_SET; fbreak;};
+            'protected(set)'i                 => {lex.setTokenPosition(tkn); tok = token.T_PROTECTED_SET; fbreak;};
+            'private(set)'i                   => {lex.setTokenPosition(tkn); tok = token.T_PRIVATE_SET; fbreak;};
             'return'i                         => {lex.setTokenPosition(tkn); tok = token.T_RETURN; fbreak;};
             'readonly'i                       => {lex.setTokenPosition(tkn); tok = token.T_READONLY; fbreak;};
             'static'i                         => {lex.setTokenPosition(tkn); tok = token.T_STATIC; fbreak;};
