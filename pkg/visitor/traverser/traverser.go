@@ -48,6 +48,9 @@ func (t *Traverser) Parameter(n *ast.Parameter) {
 	t.Traverse(n.Type)
 	t.Traverse(n.Var)
 	t.Traverse(n.DefaultValue)
+	for _, nn := range n.Hooks {
+		nn.Accept(t)
+	}
 }
 
 func (t *Traverser) PropertyHook(n *ast.PropertyHook) {

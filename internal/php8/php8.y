@@ -1334,10 +1334,16 @@ property_modifier:
 parameter:
         optional_attributes optional_property_modifiers optional_type_without_static
         optional_arg_ref optional_ellipsis plain_variable
-            { $$ = yylex.(*Parser).builder.NewParameter($1, $2, $3, $4, $5, $6, nil, nil, false) }
+            { $$ = yylex.(*Parser).builder.NewParameter($1, $2, $3, $4, $5, $6, nil, nil, nil, nil, nil, false) }
     |   optional_attributes optional_property_modifiers optional_type_without_static
         optional_arg_ref optional_ellipsis plain_variable '=' expr
-            { $$ = yylex.(*Parser).builder.NewParameter($1, $2, $3, $4, $5, $6, $7, $8, true) }
+            { $$ = yylex.(*Parser).builder.NewParameter($1, $2, $3, $4, $5, $6, $7, $8, nil, nil, nil, true) }
+    |   optional_attributes optional_property_modifiers optional_type_without_static
+        optional_arg_ref optional_ellipsis plain_variable '{' property_hook_list '}'
+            { $$ = yylex.(*Parser).builder.NewParameter($1, $2, $3, $4, $5, $6, nil, nil, $7, $8, $9, false) }
+    |   optional_attributes optional_property_modifiers optional_type_without_static
+        optional_arg_ref optional_ellipsis plain_variable '=' expr '{' property_hook_list '}'
+            { $$ = yylex.(*Parser).builder.NewParameter($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, true) }
 ;
 
 type_expr:

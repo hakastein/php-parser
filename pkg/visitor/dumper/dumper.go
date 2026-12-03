@@ -201,6 +201,9 @@ func (v *Dumper) Parameter(n *ast.Parameter) {
 	v.dumpVertex("Var", n.Var)
 	v.dumpToken("EqualTkn", n.EqualTkn)
 	v.dumpVertex("DefaultValue", n.DefaultValue)
+	v.dumpToken("OpenCurlyBracketTkn", n.OpenCurlyBracketTkn)
+	v.dumpVertexList("Hooks", n.Hooks)
+	v.dumpToken("CloseCurlyBracketTkn", n.CloseCurlyBracketTkn)
 
 	v.indent--
 	v.print(v.indent, "},\n")

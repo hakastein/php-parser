@@ -378,6 +378,152 @@ class Foo {
 	suite.Run()
 }
 
+func TestPromotedPropertyHooks(t *testing.T) {
+	suite := tester.NewParserDumpTestSuite(t)
+	suite.UsePHP8()
+	suite.Code = `<?php
+class Foo {
+	public function __construct(
+		public string $a { get => $this->a; },
+		public string $b = 'x' { set(string $v) { $this->b = $v; } },
+	) {}
+}
+`
+
+	suite.Expected = `&ast.Root{
+	Stmts: []ast.Vertex{
+		&ast.StmtClass{
+			Name: &ast.Identifier{
+				Val: []byte("Foo"),
+			},
+			Stmts: []ast.Vertex{
+				&ast.StmtClassMethod{
+					Modifiers: []ast.Vertex{
+						&ast.Identifier{
+							Val: []byte("public"),
+						},
+					},
+					Name: &ast.Identifier{
+						Val: []byte("__construct"),
+					},
+					Params: []ast.Vertex{
+						&ast.Parameter{
+							Modifiers: []ast.Vertex{
+								&ast.Identifier{
+									Val: []byte("public"),
+								},
+							},
+							Type: &ast.Name{
+								Parts: []ast.Vertex{
+									&ast.NamePart{
+										Val: []byte("string"),
+									},
+								},
+							},
+							Var: &ast.ExprVariable{
+								Name: &ast.Identifier{
+									Val: []byte("$a"),
+								},
+							},
+							Hooks: []ast.Vertex{
+								&ast.PropertyHook{
+									Name: &ast.Identifier{
+										Val: []byte("get"),
+									},
+									Expr: &ast.ExprPropertyFetch{
+										Var: &ast.ExprVariable{
+											Name: &ast.Identifier{
+												Val: []byte("$this"),
+											},
+										},
+										Prop: &ast.Identifier{
+											Val: []byte("a"),
+										},
+									},
+								},
+							},
+						},
+						&ast.Parameter{
+							Modifiers: []ast.Vertex{
+								&ast.Identifier{
+									Val: []byte("public"),
+								},
+							},
+							Type: &ast.Name{
+								Parts: []ast.Vertex{
+									&ast.NamePart{
+										Val: []byte("string"),
+									},
+								},
+							},
+							Var: &ast.ExprVariable{
+								Name: &ast.Identifier{
+									Val: []byte("$b"),
+								},
+							},
+							DefaultValue: &ast.ScalarString{
+								Val: []byte("'x'"),
+							},
+							Hooks: []ast.Vertex{
+								&ast.PropertyHook{
+									Name: &ast.Identifier{
+										Val: []byte("set"),
+									},
+									Params: []ast.Vertex{
+										&ast.Parameter{
+											Type: &ast.Name{
+												Parts: []ast.Vertex{
+													&ast.NamePart{
+														Val: []byte("string"),
+													},
+												},
+											},
+											Var: &ast.ExprVariable{
+												Name: &ast.Identifier{
+													Val: []byte("$v"),
+												},
+											},
+										},
+									},
+									Stmt: &ast.StmtStmtList{
+										Stmts: []ast.Vertex{
+											&ast.StmtExpression{
+												Expr: &ast.ExprAssign{
+													Var: &ast.ExprPropertyFetch{
+														Var: &ast.ExprVariable{
+															Name: &ast.Identifier{
+																Val: []byte("$this"),
+															},
+														},
+														Prop: &ast.Identifier{
+															Val: []byte("b"),
+														},
+													},
+													Expr: &ast.ExprVariable{
+														Name: &ast.Identifier{
+															Val: []byte("$v"),
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+					Stmt: &ast.StmtStmtList{
+						Stmts: []ast.Vertex{},
+					},
+				},
+			},
+		},
+	},
+},`
+
+	suite.Run()
+}
+
 func TestAsymmetricVisibility(t *testing.T) {
 	suite := tester.NewParserDumpTestSuite(t)
 	suite.UsePHP8()

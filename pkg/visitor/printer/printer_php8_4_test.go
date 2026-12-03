@@ -15,6 +15,7 @@ class Foo {
 	}
 	public array $b { #[Bar] final &get {} }
 	public string $d = 'x' { get => $this->d; }
+	public function __construct(public string $e { get => $this->e; }, public int $f = 1 { set(int $v) { $this->f = $v; } }) {}
 }
 interface Baz {
 	public int $c { get; set(); }

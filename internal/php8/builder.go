@@ -926,11 +926,28 @@ func (b *Builder) NewParameter(
 	VarTkn *token.Token,
 	EqualTkn *token.Token,
 	DefaultValue ast.Vertex,
+	OpenCurlyBracketTkn *token.Token,
+	Hooks []ast.Vertex,
+	CloseCurlyBracketTkn *token.Token,
 	WithDefault bool,
 ) *ast.Parameter {
 	var pos *position2.Position
 
-	if WithDefault {
+	if CloseCurlyBracketTkn != nil {
+		if AttrGroups != nil {
+			pos = b.Pos.NewNodeListTokenPosition(AttrGroups, CloseCurlyBracketTkn)
+		} else if Modifiers != nil {
+			pos = b.Pos.NewNodeListTokenPosition(Modifiers, CloseCurlyBracketTkn)
+		} else if Type != nil {
+			pos = b.Pos.NewNodeTokenPosition(Type, CloseCurlyBracketTkn)
+		} else if AmpersandTkn != nil {
+			pos = b.Pos.NewTokensPosition(AmpersandTkn, CloseCurlyBracketTkn)
+		} else if VariadicTkn != nil {
+			pos = b.Pos.NewTokensPosition(VariadicTkn, CloseCurlyBracketTkn)
+		} else {
+			pos = b.Pos.NewTokensPosition(VarTkn, CloseCurlyBracketTkn)
+		}
+	} else if WithDefault {
 		if AttrGroups != nil {
 			pos = b.Pos.NewNodeListNodePosition(AttrGroups, DefaultValue)
 		} else if Modifiers != nil {
@@ -975,8 +992,11 @@ func (b *Builder) NewParameter(
 				Value:         VarTkn.Value,
 			},
 		},
-		EqualTkn:     EqualTkn,
-		DefaultValue: DefaultValue,
+		EqualTkn:             EqualTkn,
+		DefaultValue:         DefaultValue,
+		OpenCurlyBracketTkn:  OpenCurlyBracketTkn,
+		Hooks:                Hooks,
+		CloseCurlyBracketTkn: CloseCurlyBracketTkn,
 	}
 }
 

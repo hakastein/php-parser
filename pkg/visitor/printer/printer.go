@@ -154,6 +154,9 @@ func (p *printer) Parameter(n *ast.Parameter) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, p.ifNode(n.DefaultValue, []byte("=")))
 	p.printNode(n.DefaultValue)
+	p.printToken(n.OpenCurlyBracketTkn, p.ifNodeList(n.Hooks, []byte("{")))
+	p.printList(n.Hooks)
+	p.printToken(n.CloseCurlyBracketTkn, p.ifNodeList(n.Hooks, []byte("}")))
 }
 
 func (p *printer) PropertyHook(n *ast.PropertyHook) {

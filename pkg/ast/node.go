@@ -67,15 +67,18 @@ func (n *Intersection) GetPosition() *position.Position {
 
 // Parameter node
 type Parameter struct {
-	Position     *position.Position
-	AttrGroups   []Vertex
-	Modifiers    []Vertex
-	Type         Vertex
-	AmpersandTkn *token.Token
-	VariadicTkn  *token.Token
-	Var          Vertex
-	EqualTkn     *token.Token
-	DefaultValue Vertex
+	Position             *position.Position
+	AttrGroups           []Vertex
+	Modifiers            []Vertex
+	Type                 Vertex
+	AmpersandTkn         *token.Token
+	VariadicTkn          *token.Token
+	Var                  Vertex
+	EqualTkn             *token.Token
+	DefaultValue         Vertex
+	OpenCurlyBracketTkn  *token.Token
+	Hooks                []Vertex
+	CloseCurlyBracketTkn *token.Token
 }
 
 func (n *Parameter) Accept(v Visitor) {

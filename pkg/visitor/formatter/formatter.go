@@ -187,6 +187,17 @@ func (f *formatter) Parameter(n *ast.Parameter) {
 		f.addFreeFloating(token.T_WHITESPACE, []byte(" "))
 		n.DefaultValue.Accept(f)
 	}
+
+	if n.Hooks != nil {
+		f.addFreeFloating(token.T_WHITESPACE, []byte(" "))
+		n.OpenCurlyBracketTkn = f.newToken('{', []byte("{"))
+		f.indent++
+		f.formatStmts(&n.Hooks)
+		f.indent--
+		f.addFreeFloating(token.T_WHITESPACE, []byte("\n"))
+		f.addIndent()
+		n.CloseCurlyBracketTkn = f.newToken('}', []byte("}"))
+	}
 }
 
 func (f *formatter) PropertyHook(n *ast.PropertyHook) {
