@@ -197,7 +197,9 @@ func (p *printer) Union(n *ast.Union) {
 }
 
 func (p *printer) Intersection(n *ast.Intersection) {
+	p.printToken(n.OpenParenthesisTkn, nil)
 	p.printSeparatedList(n.Types, n.SeparatorTkns, []byte("&"))
+	p.printToken(n.CloseParenthesisTkn, nil)
 }
 
 func (p *printer) Attribute(n *ast.Attribute) {
@@ -746,7 +748,9 @@ func (p *printer) ExprBrackets(n *ast.ExprBrackets) {
 func (p *printer) ExprClassConstFetch(n *ast.ExprClassConstFetch) {
 	p.printNode(n.Class)
 	p.printToken(n.DoubleColonTkn, []byte("::"))
+	p.printToken(n.OpenCurlyBracketTkn, nil)
 	p.printNode(n.Const)
+	p.printToken(n.CloseCurlyBracketTkn, nil)
 }
 
 func (p *printer) ExprClone(n *ast.ExprClone) {

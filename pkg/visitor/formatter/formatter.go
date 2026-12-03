@@ -285,13 +285,25 @@ func (f *formatter) MatchArm(n *ast.MatchArm) {
 
 func (f *formatter) Union(n *ast.Union) {
 	if len(n.Types) > 0 {
+		for _, t := range n.Types {
+			if inter, ok := t.(*ast.Intersection); ok && inter.OpenParenthesisTkn == nil {
+				inter.OpenParenthesisTkn = &token.Token{}
+			}
+		}
 		n.SeparatorTkns = f.formatList(n.Types, '|')
 	}
 }
 
 func (f *formatter) Intersection(n *ast.Intersection) {
+	hasParens := n.OpenParenthesisTkn != nil || n.CloseParenthesisTkn != nil
+	if hasParens {
+		n.OpenParenthesisTkn = f.newToken('(', []byte("("))
+	}
 	if len(n.Types) > 0 {
 		n.SeparatorTkns = f.formatList(n.Types, '&')
+	}
+	if hasParens {
+		n.CloseParenthesisTkn = f.newToken(')', []byte(")"))
 	}
 }
 
@@ -1325,6 +1337,16 @@ func (f *formatter) ExprBrackets(n *ast.ExprBrackets) {
 func (f *formatter) ExprClassConstFetch(n *ast.ExprClassConstFetch) {
 	n.Class.Accept(f)
 	n.DoubleColonTkn = f.newToken(token.T_PAAMAYIM_NEKUDOTAYIM, []byte("::"))
+
+	n.OpenCurlyBracketTkn = nil
+	n.CloseCurlyBracketTkn = nil
+	if _, ok := n.Const.(*ast.Identifier); !ok {
+		n.OpenCurlyBracketTkn = f.newToken('{', []byte("{"))
+		n.Const.Accept(f)
+		n.CloseCurlyBracketTkn = f.newToken('}', []byte("}"))
+		return
+	}
+
 	n.Const.Accept(f)
 }
 

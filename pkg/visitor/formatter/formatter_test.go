@@ -6800,3 +6800,56 @@ func TestFormatter_NameNamePart(t *testing.T) {
 		t.Errorf("\nexpected: %s\ngot: %s\n", expected, actual)
 	}
 }
+
+func TestFormatter_DNFType(t *testing.T) {
+	o := bytes.NewBufferString("")
+
+	n := &ast.Union{
+		Types: []ast.Vertex{
+			&ast.Intersection{
+				Types: []ast.Vertex{
+					&ast.Name{Parts: []ast.Vertex{&ast.NamePart{Value: []byte("A")}}},
+					&ast.Name{Parts: []ast.Vertex{&ast.NamePart{Value: []byte("B")}}},
+				},
+			},
+			&ast.Name{Parts: []ast.Vertex{&ast.NamePart{Value: []byte("null")}}},
+		},
+	}
+
+	f := formatter.NewFormatter().WithState(formatter.FormatterStatePHP).WithIndent(1)
+	n.Accept(f)
+
+	p := printer.NewPrinter(o).WithState(printer.PrinterStatePHP)
+	n.Accept(p)
+
+	expected := `(A& B)| null`
+	actual := o.String()
+
+	if expected != actual {
+		t.Errorf("\nexpected: %s\ngot: %s\n", expected, actual)
+	}
+}
+
+func TestFormatter_ExprClassConstFetch_Dynamic(t *testing.T) {
+	o := bytes.NewBufferString("")
+
+	n := &ast.ExprClassConstFetch{
+		Class: &ast.Name{Parts: []ast.Vertex{&ast.NamePart{Value: []byte("Foo")}}},
+		Const: &ast.ExprVariable{
+			Name: &ast.Identifier{Value: []byte("$name")},
+		},
+	}
+
+	f := formatter.NewFormatter().WithState(formatter.FormatterStatePHP).WithIndent(1)
+	n.Accept(f)
+
+	p := printer.NewPrinter(o).WithState(printer.PrinterStatePHP)
+	n.Accept(p)
+
+	expected := `Foo::{$name}`
+	actual := o.String()
+
+	if expected != actual {
+		t.Errorf("\nexpected: %s\ngot: %s\n", expected, actual)
+	}
+}

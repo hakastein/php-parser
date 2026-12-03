@@ -52,9 +52,11 @@ func (n *Union) GetPosition() *position.Position {
 
 // Intersection node is Expr&Expr1&...
 type Intersection struct {
-	Position      *position.Position
-	Types         []Vertex
-	SeparatorTkns []*token.Token
+	Position            *position.Position
+	OpenParenthesisTkn  *token.Token
+	Types               []Vertex
+	SeparatorTkns       []*token.Token
+	CloseParenthesisTkn *token.Token
 }
 
 func (n *Intersection) Accept(v Visitor) {
@@ -1392,10 +1394,12 @@ func (n *ExprBrackets) GetPosition() *position.Position {
 
 // ExprClassConstFetch node
 type ExprClassConstFetch struct {
-	Position       *position.Position
-	Class          Vertex
-	DoubleColonTkn *token.Token
-	Const          Vertex
+	Position             *position.Position
+	Class                Vertex
+	DoubleColonTkn       *token.Token
+	OpenCurlyBracketTkn  *token.Token
+	Const                Vertex
+	CloseCurlyBracketTkn *token.Token
 }
 
 func (n *ExprClassConstFetch) Accept(v Visitor) {

@@ -271,8 +271,8 @@ import (
 %type <node> array_pair possible_array_pair
 %type <node> isset_variable
 
-%type <node> type_expr type union_type optional_return_type
-%type <node> type_expr_without_static type_without_static union_type_without_static optional_type_without_static
+%type <node> type_expr type union_type union_type_element optional_return_type
+%type <node> type_expr_without_static type_without_static union_type_without_static union_type_element_without_static optional_type_without_static
 %type <node> intersection_type intersection_type_without_static
 
 %type <node> class_modifier
@@ -1350,7 +1350,7 @@ type_expr:
         type                { $$ = $1 }
     |   '?' type            { $$ = yylex.(*Parser).builder.NewNullableType($1, $2) }
     |   union_type          { $$ = yylex.(*Parser).builder.NewUnionType($1) }
-    |   intersection_type   { $$ = yylex.(*Parser).builder.NewIntersectionType($1) }
+    |   intersection_type   { $$ = yylex.(*Parser).builder.NewIntersectionType(nil, $1, nil) }
 ;
 
 type:
@@ -1364,15 +1364,25 @@ type_without_static:
     |   name                { $$ = $1 }
 ;
 
+union_type_element:
+        type                      { $$ = $1 }
+    |   '(' intersection_type ')' { $$ = yylex.(*Parser).builder.NewIntersectionType($1, $2, $3) }
+;
+
 union_type:
-        type '|' type       { $$ = yylex.(*Parser).builder.NewSeparatedListWithTwoElements($1, $2, $3) }
-    |   union_type '|' type { $$ = yylex.(*Parser).builder.AppendToSeparatedList($1, $2, $3) }
+        union_type_element '|' union_type_element { $$ = yylex.(*Parser).builder.NewSeparatedListWithTwoElements($1, $2, $3) }
+    |   union_type '|' union_type_element         { $$ = yylex.(*Parser).builder.AppendToSeparatedList($1, $2, $3) }
+;
+
+union_type_element_without_static:
+        type_without_static                      { $$ = $1 }
+    |   '(' intersection_type_without_static ')' { $$ = yylex.(*Parser).builder.NewIntersectionType($1, $2, $3) }
 ;
 
 union_type_without_static:
-        type_without_static '|' type_without_static
+        union_type_element_without_static '|' union_type_element_without_static
             { $$ = yylex.(*Parser).builder.NewSeparatedListWithTwoElements($1, $2, $3) }
-    |   union_type_without_static '|' type_without_static
+    |   union_type_without_static '|' union_type_element_without_static
             { $$ = yylex.(*Parser).builder.AppendToSeparatedList($1, $2, $3) }
 ;
 
@@ -1384,9 +1394,9 @@ intersection_type:
 ;
 
 intersection_type_without_static:
-        type_expr_without_static T_AMPERSAND_NOT_FOLLOWED_BY_VAR_OR_VARARG type_expr_without_static
+        type_without_static T_AMPERSAND_NOT_FOLLOWED_BY_VAR_OR_VARARG type_without_static
             { $$ = yylex.(*Parser).builder.NewSeparatedListWithTwoElements($1, $2, $3) }
-    |   intersection_type_without_static T_AMPERSAND_NOT_FOLLOWED_BY_VAR_OR_VARARG type_expr_without_static
+    |   intersection_type_without_static T_AMPERSAND_NOT_FOLLOWED_BY_VAR_OR_VARARG type_without_static
             { $$ = yylex.(*Parser).builder.AppendToSeparatedList($1, $2, $3) }
 ;
 
@@ -1394,7 +1404,7 @@ type_expr_without_static:
         type_without_static              { $$ = $1 }
     |   '?' type_without_static          { $$ = yylex.(*Parser).builder.NewNullableType($1, $2) }
     |   union_type_without_static        { $$ = yylex.(*Parser).builder.NewUnionType($1) }
-    |   intersection_type_without_static { $$ = yylex.(*Parser).builder.NewIntersectionType($1) }
+    |   intersection_type_without_static { $$ = yylex.(*Parser).builder.NewIntersectionType(nil, $1, nil) }
 ;
 
 optional_type_without_static:
@@ -2974,6 +2984,17 @@ class_constant:
                         IdentifierTkn: $3,
                         Value:         $3.Value,
                     },
+                }
+            }
+    |   class_name_or_var T_PAAMAYIM_NEKUDOTAYIM '{' expr '}'
+            {
+                $$ = &ast.ExprClassConstFetch{
+                    Position: yylex.(*Parser).builder.Pos.NewNodeTokenPosition($1, $5),
+                    Class:                $1,
+                    DoubleColonTkn:       $2,
+                    OpenCurlyBracketTkn:  $3,
+                    Const:                $4,
+                    CloseCurlyBracketTkn: $5,
                 }
             }
 ;

@@ -790,7 +790,9 @@ func (b *Builder) NewUnionType(
 }
 
 func (b *Builder) NewIntersectionType(
+	OpenParenthesisTkn *token.Token,
 	Types ast.Vertex,
+	CloseParenthesisTkn *token.Token,
 ) *ast.Intersection {
 	var types []ast.Vertex
 	var sepTkns []*token.Token
@@ -800,10 +802,17 @@ func (b *Builder) NewIntersectionType(
 		sepTkns = cases.SeparatorTkns
 	}
 
+	pos := b.Pos.NewNodeListPosition(types)
+	if OpenParenthesisTkn != nil && CloseParenthesisTkn != nil {
+		pos = b.Pos.NewTokensPosition(OpenParenthesisTkn, CloseParenthesisTkn)
+	}
+
 	return &ast.Intersection{
-		Position:      b.Pos.NewNodeListPosition(types),
-		Types:         types,
-		SeparatorTkns: sepTkns,
+		Position:            pos,
+		OpenParenthesisTkn:  OpenParenthesisTkn,
+		Types:               types,
+		SeparatorTkns:       sepTkns,
+		CloseParenthesisTkn: CloseParenthesisTkn,
 	}
 }
 

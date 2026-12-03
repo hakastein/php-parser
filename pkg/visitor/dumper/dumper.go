@@ -290,8 +290,10 @@ func (v *Dumper) Intersection(n *ast.Intersection) {
 	v.indent++
 
 	v.dumpPosition(n.Position)
+	v.dumpToken("OpenParenthesisTkn", n.OpenParenthesisTkn)
 	v.dumpVertexList("Types", n.Types)
 	v.dumpTokenList("SeparatorTkns", n.SeparatorTkns)
+	v.dumpToken("CloseParenthesisTkn", n.CloseParenthesisTkn)
 
 	v.indent--
 	v.print(v.indent, "},\n")
@@ -1231,7 +1233,9 @@ func (v *Dumper) ExprClassConstFetch(n *ast.ExprClassConstFetch) {
 	v.dumpPosition(n.Position)
 	v.dumpVertex("Class", n.Class)
 	v.dumpToken("DoubleColonTkn", n.DoubleColonTkn)
+	v.dumpToken("OpenCurlyBracketTkn", n.OpenCurlyBracketTkn)
 	v.dumpVertex("Const", n.Const)
+	v.dumpToken("CloseCurlyBracketTkn", n.CloseCurlyBracketTkn)
 
 	v.indent--
 	v.print(v.indent, "},\n")

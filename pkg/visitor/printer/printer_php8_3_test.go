@@ -20,3 +20,12 @@ func TestAnonymousClassReadonlyModifierPHP83(t *testing.T) {
 new readonly class ( $a ) {};
 `)
 }
+
+func TestDynamicClassConstFetchPHP83(t *testing.T) {
+	tester.NewParserPrintTestSuite(t).UsePHP8().Run(`<?php
+Foo::{$n};
+static::{'X'};
+Foo::{ $a . $b };
+Foo::{$n}();
+`)
+}
