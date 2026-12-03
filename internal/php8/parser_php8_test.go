@@ -1979,16 +1979,16 @@ new $a{10}; // Error
 
 	suite.Expected = []*errors.Error{
 		{
-			Msg: "Array and string offset access syntax with curly braces is no longer supported",
-			Pos: position.NewPosition(3, 3, 26, 27),
+			Msg: "syntax error: unexpected '{'",
+			Pos: position.NewPosition(3, 3, 23, 24),
 		},
 		{
-			Msg: "Array and string offset access syntax with curly braces is no longer supported",
-			Pos: position.NewPosition(9, 9, 97, 98),
+			Msg: "syntax error: unexpected '{'",
+			Pos: position.NewPosition(9, 9, 94, 95),
 		},
 		{
-			Msg: "Array and string offset access syntax with curly braces is no longer supported",
-			Pos: position.NewPosition(12, 12, 137, 138),
+			Msg: "syntax error: unexpected '{'",
+			Pos: position.NewPosition(12, 12, 135, 136),
 		},
 	}
 

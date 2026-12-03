@@ -14,6 +14,7 @@ class Foo {
 		set ( string $value ) { $this->a = $value; }
 	}
 	public array $b { #[Bar] final &get {} }
+	public string $d = 'x' { get => $this->d; }
 }
 interface Baz {
 	public int $c { get; set(); }

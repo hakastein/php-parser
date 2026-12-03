@@ -265,7 +265,7 @@ import (
 %type <node> group_use_declaration inline_use_declaration
 %type <node> use_declaration unprefixed_use_declaration non_empty_unprefixed_use_declarations
 %type <node> unprefixed_use_declarations non_empty_inline_use_declarations inline_use_declarations use_declarations
-%type <node> class_const_decl property_variable property_hook property_hook_parameters
+%type <node> class_const_decl property_hook property_hook_parameters
 %type <node> namespace_name namespace_declaration_name legacy_namespace_name
 %type <node> alt_if_stmt_without_else
 %type <node> array_pair possible_array_pair
@@ -1497,9 +1497,7 @@ class_statement_list:
 class_statement:
         optional_attributes variable_modifiers optional_type_without_static property_list ';'
             { $$ = yylex.(*Parser).builder.NewPropertyList($1, $2, $3, $4, nil, nil, nil, $5) }
-    /* shortcut: a property with hooks has no default value, `= expr {` collides with the `{` offset rule of
-       callable_variable; drop that rule to accept one */
-    |   optional_attributes variable_modifiers optional_type_without_static property_variable '{' property_hook_list '}'
+    |   optional_attributes variable_modifiers optional_type_without_static property '{' property_hook_list '}'
             { $$ = yylex.(*Parser).builder.NewPropertyList($1, $2, $3, yylex.(*Parser).builder.NewSeparatedList($4), $5, $6, $7, nil) }
     |   optional_attributes method_modifiers T_CONST class_const_list ';'
             { $$ = yylex.(*Parser).builder.NewClassConstList($1, $2, $3, nil, $4, $5) }
@@ -1745,8 +1743,21 @@ property_list:
 ;
 
 property:
-        property_variable
-            { $$ = $1 }
+        plain_variable backup_doc_comment
+            {
+                $$ = &ast.StmtProperty{
+                    Position: yylex.(*Parser).builder.Pos.NewTokenPosition($1),
+                    Var: &ast.ExprVariable{
+                        Position: yylex.(*Parser).builder.Pos.NewTokenPosition($1),
+                        Name: &ast.Identifier{
+                            Position: yylex.(*Parser).builder.Pos.NewTokenPosition($1),
+                            IdentifierTkn: $1,
+                            Value:         $1.Value,
+                        },
+                    },
+                    Expr: nil,
+                }
+            }
     |   plain_variable '=' expr backup_doc_comment
             {
                 $$ = &ast.StmtProperty{
@@ -1761,24 +1772,6 @@ property:
                     },
                     EqualTkn: $2,
                     Expr:     $3,
-                }
-            }
-;
-
-property_variable:
-        plain_variable backup_doc_comment
-            {
-                $$ = &ast.StmtProperty{
-                    Position: yylex.(*Parser).builder.Pos.NewTokenPosition($1),
-                    Var: &ast.ExprVariable{
-                        Position: yylex.(*Parser).builder.Pos.NewTokenPosition($1),
-                        Name: &ast.Identifier{
-                            Position: yylex.(*Parser).builder.Pos.NewTokenPosition($1),
-                            IdentifierTkn: $1,
-                            Value:         $1.Value,
-                        },
-                    },
-                    Expr: nil,
                 }
             }
 ;
@@ -3034,18 +3027,6 @@ callable_variable:
                     CloseBracketTkn: $4,
                 }
             }
-    |   array_object_dereferencable '{' expr '}'
-            {
-                yylex.(*Parser).Error("Array and string offset access syntax with curly braces is no longer supported")
-
-                $$ = &ast.ExprArrayDimFetch{
-                    Position: yylex.(*Parser).builder.Pos.NewNodeTokenPosition($1, $4),
-                    Var:             $1,
-                    OpenBracketTkn:  $2,
-                    Dim:             $3,
-                    CloseBracketTkn: $4,
-                }
-            }
     |   array_object_dereferencable T_OBJECT_OPERATOR property_name argument_list
             { $$ = yylex.(*Parser).builder.NewMethodCall($1, $2, $3, $4) }
     |   array_object_dereferencable T_NULLSAFE_OBJECT_OPERATOR property_name argument_list
@@ -3116,18 +3097,6 @@ new_variable:
             }
     |   new_variable '[' optional_expr ']'
             {
-                $$ = &ast.ExprArrayDimFetch{
-                    Position: yylex.(*Parser).builder.Pos.NewNodeTokenPosition($1, $4),
-                    Var:             $1,
-                    OpenBracketTkn:  $2,
-                    Dim:             $3,
-                    CloseBracketTkn: $4,
-                }
-            }
-    |   new_variable '{' expr '}'
-            {
-                yylex.(*Parser).Error("Array and string offset access syntax with curly braces is no longer supported")
-
                 $$ = &ast.ExprArrayDimFetch{
                     Position: yylex.(*Parser).builder.Pos.NewNodeTokenPosition($1, $4),
                     Var:             $1,
