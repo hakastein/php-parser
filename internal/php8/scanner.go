@@ -25804,11 +25804,8 @@ func (lex *Lexer) Lex() *token.Token {
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.T_STRING
-			{
-				(lex.p)++
-				lex.cs = 572
-				goto _out
-			}
+			lex.ret(1)
+			goto _out
 		}
 		goto st572
 	st572:

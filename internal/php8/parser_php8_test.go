@@ -5005,3 +5005,125 @@ EOT;
 
 	suite.Run()
 }
+
+func TestSimpleInterpolationPropertyTail(t *testing.T) {
+	code := `<?php
+"$o->name->x";
+"$o?->name->x";
+"$o->name[0]";
+"$o->a->b {$o->c->d}";
+`
+
+	var parseErrs []*errors.Error
+	_, err := parser.Parse([]byte(code), conf.Config{
+		Version: &version.Version{Major: 8, Minor: 0},
+		ErrorHandlerFunc: func(e *errors.Error) {
+			parseErrs = append(parseErrs, e)
+		},
+	})
+	assert.NilError(t, err)
+	assert.Equal(t, 0, len(parseErrs))
+
+	suite := tester.NewParserDumpTestSuite(t)
+	suite.UsePHP8()
+	suite.Code = code
+	suite.Expected = `&ast.Root{
+	Stmts: []ast.Vertex{
+		&ast.StmtExpression{
+			Expr: &ast.ScalarEncapsed{
+				Parts: []ast.Vertex{
+					&ast.ExprPropertyFetch{
+						Var: &ast.ExprVariable{
+							Name: &ast.Identifier{
+								Val: []byte("$o"),
+							},
+						},
+						Prop: &ast.Identifier{
+							Val: []byte("name"),
+						},
+					},
+					&ast.ScalarEncapsedStringPart{
+						Val: []byte("->x"),
+					},
+				},
+			},
+		},
+		&ast.StmtExpression{
+			Expr: &ast.ScalarEncapsed{
+				Parts: []ast.Vertex{
+					&ast.ExprNullsafePropertyFetch{
+						Var: &ast.ExprVariable{
+							Name: &ast.Identifier{
+								Val: []byte("$o"),
+							},
+						},
+						Prop: &ast.Identifier{
+							Val: []byte("name"),
+						},
+					},
+					&ast.ScalarEncapsedStringPart{
+						Val: []byte("->x"),
+					},
+				},
+			},
+		},
+		&ast.StmtExpression{
+			Expr: &ast.ScalarEncapsed{
+				Parts: []ast.Vertex{
+					&ast.ExprPropertyFetch{
+						Var: &ast.ExprVariable{
+							Name: &ast.Identifier{
+								Val: []byte("$o"),
+							},
+						},
+						Prop: &ast.Identifier{
+							Val: []byte("name"),
+						},
+					},
+					&ast.ScalarEncapsedStringPart{
+						Val: []byte("[0]"),
+					},
+				},
+			},
+		},
+		&ast.StmtExpression{
+			Expr: &ast.ScalarEncapsed{
+				Parts: []ast.Vertex{
+					&ast.ExprPropertyFetch{
+						Var: &ast.ExprVariable{
+							Name: &ast.Identifier{
+								Val: []byte("$o"),
+							},
+						},
+						Prop: &ast.Identifier{
+							Val: []byte("a"),
+						},
+					},
+					&ast.ScalarEncapsedStringPart{
+						Val: []byte("->b "),
+					},
+					&ast.ScalarEncapsedStringBrackets{
+						Var: &ast.ExprPropertyFetch{
+							Var: &ast.ExprPropertyFetch{
+								Var: &ast.ExprVariable{
+									Name: &ast.Identifier{
+										Val: []byte("$o"),
+									},
+								},
+								Prop: &ast.Identifier{
+									Val: []byte("c"),
+								},
+							},
+							Prop: &ast.Identifier{
+								Val: []byte("d"),
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+},`
+
+	suite.Run()
+}

@@ -9,7 +9,7 @@ import (
 	"github.com/VKCOM/php-parser/pkg/token"
 )
 
-// line internal/scanner/scanner.go:15
+// line internal/scanner/scanner.go:13
 const lexer_start int = 113
 const lexer_first_final int = 113
 const lexer_error int = 0
@@ -35,7 +35,7 @@ const lexer_en_halt_compiller_end int = 527
 
 func initLexer(lex *Lexer) {
 
-	// line internal/scanner/scanner.go:43
+	// line internal/scanner/scanner.go:39
 	{
 		lex.cs = lexer_start
 		lex.top = 0
@@ -58,7 +58,7 @@ func (lex *Lexer) Lex() *token.Token {
 
 	_, _ = lblStart, lblEnd
 
-	// line internal/scanner/scanner.go:67
+	// line internal/scanner/scanner.go:61
 	{
 		var _widec int16
 		if (lex.p) == (lex.pe) {
@@ -2250,7 +2250,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:2259
+		// line internal/scanner/scanner.go:2253
 		if lex.data[(lex.p)] == 35 {
 			goto tr170
 		}
@@ -2265,7 +2265,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof114
 		}
 	st_case_114:
-		// line internal/scanner/scanner.go:2274
+		// line internal/scanner/scanner.go:2268
 		if lex.data[(lex.p)] == 33 {
 			goto st1
 		}
@@ -2287,7 +2287,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof1
 		}
 	st_case_1:
-		// line internal/scanner/scanner.go:2296
+		// line internal/scanner/scanner.go:2290
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr2
@@ -2312,7 +2312,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof115
 		}
 	st_case_115:
-		// line internal/scanner/scanner.go:2321
+		// line internal/scanner/scanner.go:2315
 		goto tr172
 	tr4:
 		lex.cs = 116
@@ -2413,7 +2413,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:2411
+		// line internal/scanner/scanner.go:2405
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr174
@@ -2458,7 +2458,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof117
 		}
 	st_case_117:
-		// line internal/scanner/scanner.go:2456
+		// line internal/scanner/scanner.go:2450
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr174
@@ -2499,7 +2499,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof118
 		}
 	st_case_118:
-		// line internal/scanner/scanner.go:2497
+		// line internal/scanner/scanner.go:2491
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr181
@@ -2518,7 +2518,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof119
 		}
 	st_case_119:
-		// line internal/scanner/scanner.go:2516
+		// line internal/scanner/scanner.go:2510
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr174
@@ -2556,7 +2556,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof121
 		}
 	st_case_121:
-		// line internal/scanner/scanner.go:2554
+		// line internal/scanner/scanner.go:2548
 		switch lex.data[(lex.p)] {
 		case 61:
 			goto tr186
@@ -2623,7 +2623,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof122
 		}
 	st_case_122:
-		// line internal/scanner/scanner.go:2621
+		// line internal/scanner/scanner.go:2615
 		goto tr188
 	tr9:
 		// line internal/scanner/scanner.rl:38
@@ -2642,7 +2642,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof5
 		}
 	st_case_5:
-		// line internal/scanner/scanner.go:2640
+		// line internal/scanner/scanner.go:2634
 		if lex.data[(lex.p)] == 10 {
 			goto tr8
 		}
@@ -4618,7 +4618,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:3489
+		// line internal/scanner/scanner.go:3483
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr11
@@ -4811,7 +4811,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof124
 		}
 	st_case_124:
-		// line internal/scanner/scanner.go:3682
+		// line internal/scanner/scanner.go:3676
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr11
@@ -4861,7 +4861,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof125
 		}
 	st_case_125:
-		// line internal/scanner/scanner.go:3732
+		// line internal/scanner/scanner.go:3726
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr245
@@ -4905,7 +4905,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof6
 		}
 	st_case_6:
-		// line internal/scanner/scanner.go:3776
+		// line internal/scanner/scanner.go:3770
 		if lex.data[(lex.p)] == 10 {
 			goto tr11
 		}
@@ -4927,7 +4927,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof126
 		}
 	st_case_126:
-		// line internal/scanner/scanner.go:3798
+		// line internal/scanner/scanner.go:3792
 		if lex.data[(lex.p)] == 10 {
 			goto tr11
 		}
@@ -4960,7 +4960,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof129
 		}
 	st_case_129:
-		// line internal/scanner/scanner.go:3831
+		// line internal/scanner/scanner.go:3825
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr14
@@ -4993,7 +4993,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof7
 		}
 	st_case_7:
-		// line internal/scanner/scanner.go:3864
+		// line internal/scanner/scanner.go:3858
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr14
@@ -5106,7 +5106,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof130
 		}
 	st_case_130:
-		// line internal/scanner/scanner.go:3977
+		// line internal/scanner/scanner.go:3971
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -5186,7 +5186,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof131
 		}
 	st_case_131:
-		// line internal/scanner/scanner.go:4057
+		// line internal/scanner/scanner.go:4051
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -5315,7 +5315,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof136
 		}
 	st_case_136:
-		// line internal/scanner/scanner.go:4186
+		// line internal/scanner/scanner.go:4180
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr21
@@ -5344,7 +5344,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof11
 		}
 	st_case_11:
-		// line internal/scanner/scanner.go:4215
+		// line internal/scanner/scanner.go:4209
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr21
@@ -5378,7 +5378,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof137
 		}
 	st_case_137:
-		// line internal/scanner/scanner.go:4249
+		// line internal/scanner/scanner.go:4243
 		switch lex.data[(lex.p)] {
 		case 9:
 			goto st13
@@ -6226,7 +6226,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof142
 		}
 	st_case_142:
-		// line internal/scanner/scanner.go:5097
+		// line internal/scanner/scanner.go:5091
 		switch lex.data[(lex.p)] {
 		case 46:
 			goto st67
@@ -6258,7 +6258,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof143
 		}
 	st_case_143:
-		// line internal/scanner/scanner.go:5129
+		// line internal/scanner/scanner.go:5123
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto st68
@@ -6307,7 +6307,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof144
 		}
 	st_case_144:
-		// line internal/scanner/scanner.go:5178
+		// line internal/scanner/scanner.go:5172
 		if lex.data[(lex.p)] == 95 {
 			goto st69
 		}
@@ -6334,7 +6334,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof145
 		}
 	st_case_145:
-		// line internal/scanner/scanner.go:5205
+		// line internal/scanner/scanner.go:5199
 		switch lex.data[(lex.p)] {
 		case 42:
 			goto st71
@@ -6379,7 +6379,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof71
 		}
 	st_case_71:
-		// line internal/scanner/scanner.go:5250
+		// line internal/scanner/scanner.go:5244
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr91
@@ -6420,7 +6420,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof72
 		}
 	st_case_72:
-		// line internal/scanner/scanner.go:5291
+		// line internal/scanner/scanner.go:5285
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr95
@@ -6439,7 +6439,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof73
 		}
 	st_case_73:
-		// line internal/scanner/scanner.go:5310
+		// line internal/scanner/scanner.go:5304
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr91
@@ -6463,7 +6463,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof146
 		}
 	st_case_146:
-		// line internal/scanner/scanner.go:5334
+		// line internal/scanner/scanner.go:5328
 		switch lex.data[(lex.p)] {
 		case 46:
 			goto tr281
@@ -6494,7 +6494,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof147
 		}
 	st_case_147:
-		// line internal/scanner/scanner.go:5365
+		// line internal/scanner/scanner.go:5359
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto st68
@@ -6517,7 +6517,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof148
 		}
 	st_case_148:
-		// line internal/scanner/scanner.go:5388
+		// line internal/scanner/scanner.go:5382
 		switch lex.data[(lex.p)] {
 		case 46:
 			goto tr281
@@ -6562,7 +6562,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof149
 		}
 	st_case_149:
-		// line internal/scanner/scanner.go:5433
+		// line internal/scanner/scanner.go:5427
 		if lex.data[(lex.p)] == 95 {
 			goto st75
 		}
@@ -6600,7 +6600,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof150
 		}
 	st_case_150:
-		// line internal/scanner/scanner.go:5471
+		// line internal/scanner/scanner.go:5465
 		if lex.data[(lex.p)] == 95 {
 			goto st76
 		}
@@ -6636,7 +6636,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof152
 		}
 	st_case_152:
-		// line internal/scanner/scanner.go:5507
+		// line internal/scanner/scanner.go:5501
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr104
@@ -6660,7 +6660,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof77
 		}
 	st_case_77:
-		// line internal/scanner/scanner.go:5531
+		// line internal/scanner/scanner.go:5525
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr104
@@ -6706,7 +6706,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof78
 		}
 	st_case_78:
-		// line internal/scanner/scanner.go:5577
+		// line internal/scanner/scanner.go:5571
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr108
@@ -6752,7 +6752,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof79
 		}
 	st_case_79:
-		// line internal/scanner/scanner.go:5623
+		// line internal/scanner/scanner.go:5617
 		if lex.data[(lex.p)] == 10 {
 			goto tr104
 		}
@@ -6766,7 +6766,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof80
 		}
 	st_case_80:
-		// line internal/scanner/scanner.go:5637
+		// line internal/scanner/scanner.go:5631
 		if lex.data[(lex.p)] == 62 {
 			goto tr111
 		}
@@ -6781,7 +6781,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof153
 		}
 	st_case_153:
-		// line internal/scanner/scanner.go:5652
+		// line internal/scanner/scanner.go:5646
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr113
@@ -6806,7 +6806,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof154
 		}
 	st_case_154:
-		// line internal/scanner/scanner.go:5677
+		// line internal/scanner/scanner.go:5671
 		goto tr290
 	tr289:
 		// line internal/scanner/scanner.rl:38
@@ -6825,7 +6825,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof81
 		}
 	st_case_81:
-		// line internal/scanner/scanner.go:5696
+		// line internal/scanner/scanner.go:5690
 		if lex.data[(lex.p)] == 10 {
 			goto tr113
 		}
@@ -6856,7 +6856,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof156
 		}
 	st_case_156:
-		// line internal/scanner/scanner.go:5727
+		// line internal/scanner/scanner.go:5721
 		switch lex.data[(lex.p)] {
 		case 60:
 			goto st82
@@ -6924,7 +6924,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof84
 		}
 	st_case_84:
-		// line internal/scanner/scanner.go:5795
+		// line internal/scanner/scanner.go:5789
 		switch lex.data[(lex.p)] {
 		case 34:
 			goto tr119
@@ -6958,7 +6958,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof85
 		}
 	st_case_85:
-		// line internal/scanner/scanner.go:5829
+		// line internal/scanner/scanner.go:5823
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr121
@@ -6997,7 +6997,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof157
 		}
 	st_case_157:
-		// line internal/scanner/scanner.go:5868
+		// line internal/scanner/scanner.go:5862
 		goto tr296
 	tr122:
 		// line internal/scanner/scanner.rl:38
@@ -7030,7 +7030,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof86
 		}
 	st_case_86:
-		// line internal/scanner/scanner.go:5901
+		// line internal/scanner/scanner.go:5895
 		if lex.data[(lex.p)] == 10 {
 			goto tr121
 		}
@@ -7065,7 +7065,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof88
 		}
 	st_case_88:
-		// line internal/scanner/scanner.go:5936
+		// line internal/scanner/scanner.go:5930
 		switch lex.data[(lex.p)] {
 		case 39:
 			goto tr119
@@ -7099,7 +7099,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof89
 		}
 	st_case_89:
-		// line internal/scanner/scanner.go:5970
+		// line internal/scanner/scanner.go:5964
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr125
@@ -7199,7 +7199,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof164
 		}
 	st_case_164:
-		// line internal/scanner/scanner.go:6070
+		// line internal/scanner/scanner.go:6064
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr129
@@ -7224,7 +7224,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof165
 		}
 	st_case_165:
-		// line internal/scanner/scanner.go:6095
+		// line internal/scanner/scanner.go:6089
 		goto tr311
 	tr310:
 		// line internal/scanner/scanner.rl:38
@@ -7243,7 +7243,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof90
 		}
 	st_case_90:
-		// line internal/scanner/scanner.go:6114
+		// line internal/scanner/scanner.go:6108
 		if lex.data[(lex.p)] == 10 {
 			goto tr129
 		}
@@ -7788,7 +7788,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof168
 		}
 	st_case_168:
-		// line internal/scanner/scanner.go:6659
+		// line internal/scanner/scanner.go:6653
 		if lex.data[(lex.p)] == 96 {
 			goto tr19
 		}
@@ -8132,7 +8132,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof179
 		}
 	st_case_179:
-		// line internal/scanner/scanner.go:7003
+		// line internal/scanner/scanner.go:6997
 		switch lex.data[(lex.p)] {
 		case 34:
 			goto tr193
@@ -15128,7 +15128,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof399
 		}
 	st_case_399:
-		// line internal/scanner/scanner.go:13999
+		// line internal/scanner/scanner.go:13993
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr134
@@ -15175,7 +15175,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof93
 		}
 	st_case_93:
-		// line internal/scanner/scanner.go:14046
+		// line internal/scanner/scanner.go:14040
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr134
@@ -15223,7 +15223,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof94
 		}
 	st_case_94:
-		// line internal/scanner/scanner.go:14094
+		// line internal/scanner/scanner.go:14088
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr138
@@ -15271,7 +15271,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof95
 		}
 	st_case_95:
-		// line internal/scanner/scanner.go:14142
+		// line internal/scanner/scanner.go:14136
 		if lex.data[(lex.p)] == 10 {
 			goto tr134
 		}
@@ -15285,7 +15285,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof96
 		}
 	st_case_96:
-		// line internal/scanner/scanner.go:14156
+		// line internal/scanner/scanner.go:14150
 		switch lex.data[(lex.p)] {
 		case 82:
 			goto st97
@@ -17380,7 +17380,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:16219
+		// line internal/scanner/scanner.go:16213
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr145
@@ -17433,7 +17433,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof468
 		}
 	st_case_468:
-		// line internal/scanner/scanner.go:16272
+		// line internal/scanner/scanner.go:16266
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr145
@@ -17483,7 +17483,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof469
 		}
 	st_case_469:
-		// line internal/scanner/scanner.go:16322
+		// line internal/scanner/scanner.go:16316
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr679
@@ -17527,7 +17527,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof99
 		}
 	st_case_99:
-		// line internal/scanner/scanner.go:16366
+		// line internal/scanner/scanner.go:16360
 		if lex.data[(lex.p)] == 10 {
 			goto tr145
 		}
@@ -17549,7 +17549,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof470
 		}
 	st_case_470:
-		// line internal/scanner/scanner.go:16388
+		// line internal/scanner/scanner.go:16382
 		if lex.data[(lex.p)] == 10 {
 			goto tr145
 		}
@@ -17660,7 +17660,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:16485
+		// line internal/scanner/scanner.go:16479
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -17734,7 +17734,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof474
 		}
 	st_case_474:
-		// line internal/scanner/scanner.go:16559
+		// line internal/scanner/scanner.go:16553
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -17814,7 +17814,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof475
 		}
 	st_case_475:
-		// line internal/scanner/scanner.go:16639
+		// line internal/scanner/scanner.go:16633
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -17894,7 +17894,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof476
 		}
 	st_case_476:
-		// line internal/scanner/scanner.go:16719
+		// line internal/scanner/scanner.go:16713
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -18068,7 +18068,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:16851
+		// line internal/scanner/scanner.go:16845
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -18178,7 +18178,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof479
 		}
 	st_case_479:
-		// line internal/scanner/scanner.go:16961
+		// line internal/scanner/scanner.go:16955
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -18258,7 +18258,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof480
 		}
 	st_case_480:
-		// line internal/scanner/scanner.go:17041
+		// line internal/scanner/scanner.go:17035
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -18338,7 +18338,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof481
 		}
 	st_case_481:
-		// line internal/scanner/scanner.go:17121
+		// line internal/scanner/scanner.go:17115
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -18651,7 +18651,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:17364
+		// line internal/scanner/scanner.go:17358
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -18794,7 +18794,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof485
 		}
 	st_case_485:
-		// line internal/scanner/scanner.go:17507
+		// line internal/scanner/scanner.go:17501
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -18874,7 +18874,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof486
 		}
 	st_case_486:
-		// line internal/scanner/scanner.go:17587
+		// line internal/scanner/scanner.go:17581
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -18954,7 +18954,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof487
 		}
 	st_case_487:
-		// line internal/scanner/scanner.go:17667
+		// line internal/scanner/scanner.go:17661
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -19308,7 +19308,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:17951
+		// line internal/scanner/scanner.go:17945
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -19451,7 +19451,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof491
 		}
 	st_case_491:
-		// line internal/scanner/scanner.go:18094
+		// line internal/scanner/scanner.go:18088
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -19531,7 +19531,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof492
 		}
 	st_case_492:
-		// line internal/scanner/scanner.go:18174
+		// line internal/scanner/scanner.go:18168
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -19611,7 +19611,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof493
 		}
 	st_case_493:
-		// line internal/scanner/scanner.go:18254
+		// line internal/scanner/scanner.go:18248
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -19841,7 +19841,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:18481
+		// line internal/scanner/scanner.go:18475
 		if lex.data[(lex.p)] == 96 {
 			goto st0
 		}
@@ -19966,11 +19966,8 @@ func (lex *Lexer) Lex() *token.Token {
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.T_STRING
-			{
-				(lex.p)++
-				lex.cs = 498
-				goto _out
-			}
+			lex.ret(1)
+			goto _out
 		}
 		goto st498
 	st498:
@@ -19984,7 +19981,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:18573
+		// line internal/scanner/scanner.go:18567
 		switch lex.data[(lex.p)] {
 		case 36:
 			goto st499
@@ -20065,7 +20062,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof501
 		}
 	st_case_501:
-		// line internal/scanner/scanner.go:18654
+		// line internal/scanner/scanner.go:18648
 		if lex.data[(lex.p)] == 62 {
 			goto st105
 		}
@@ -20260,7 +20257,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:18786
+		// line internal/scanner/scanner.go:18780
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr760
@@ -20342,7 +20339,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof504
 		}
 	st_case_504:
-		// line internal/scanner/scanner.go:18868
+		// line internal/scanner/scanner.go:18862
 		goto tr767
 	tr761:
 		// line internal/scanner/scanner.rl:38
@@ -20361,7 +20358,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof505
 		}
 	st_case_505:
-		// line internal/scanner/scanner.go:18887
+		// line internal/scanner/scanner.go:18881
 		if lex.data[(lex.p)] == 10 {
 			goto tr760
 		}
@@ -20423,7 +20420,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof508
 		}
 	st_case_508:
-		// line internal/scanner/scanner.go:18949
+		// line internal/scanner/scanner.go:18943
 		switch lex.data[(lex.p)] {
 		case 95:
 			goto st106
@@ -20446,7 +20443,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof509
 		}
 	st_case_509:
-		// line internal/scanner/scanner.go:18972
+		// line internal/scanner/scanner.go:18966
 		if lex.data[(lex.p)] == 95 {
 			goto st106
 		}
@@ -20482,7 +20479,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof510
 		}
 	st_case_510:
-		// line internal/scanner/scanner.go:19008
+		// line internal/scanner/scanner.go:19002
 		if lex.data[(lex.p)] == 95 {
 			goto st107
 		}
@@ -20518,7 +20515,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof511
 		}
 	st_case_511:
-		// line internal/scanner/scanner.go:19044
+		// line internal/scanner/scanner.go:19038
 		if lex.data[(lex.p)] == 95 {
 			goto st108
 		}
@@ -20615,7 +20612,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:19123
+		// line internal/scanner/scanner.go:19117
 		if lex.data[(lex.p)] == 96 {
 			goto tr777
 		}
@@ -20642,7 +20639,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof514
 		}
 	st_case_514:
-		// line internal/scanner/scanner.go:19150
+		// line internal/scanner/scanner.go:19144
 		switch lex.data[(lex.p)] {
 		case 91:
 			goto tr162
@@ -20769,7 +20766,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:19257
+		// line internal/scanner/scanner.go:19251
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr164
@@ -20801,7 +20798,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof516
 		}
 	st_case_516:
-		// line internal/scanner/scanner.go:19289
+		// line internal/scanner/scanner.go:19283
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr164
@@ -20851,7 +20848,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof517
 		}
 	st_case_517:
-		// line internal/scanner/scanner.go:19339
+		// line internal/scanner/scanner.go:19333
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr788
@@ -20895,7 +20892,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof110
 		}
 	st_case_110:
-		// line internal/scanner/scanner.go:19383
+		// line internal/scanner/scanner.go:19377
 		if lex.data[(lex.p)] == 10 {
 			goto tr164
 		}
@@ -20917,7 +20914,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof518
 		}
 	st_case_518:
-		// line internal/scanner/scanner.go:19405
+		// line internal/scanner/scanner.go:19399
 		if lex.data[(lex.p)] == 10 {
 			goto tr164
 		}
@@ -20991,7 +20988,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:19459
+		// line internal/scanner/scanner.go:19453
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr166
@@ -21023,7 +21020,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof520
 		}
 	st_case_520:
-		// line internal/scanner/scanner.go:19491
+		// line internal/scanner/scanner.go:19485
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr166
@@ -21073,7 +21070,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof521
 		}
 	st_case_521:
-		// line internal/scanner/scanner.go:19541
+		// line internal/scanner/scanner.go:19535
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr799
@@ -21117,7 +21114,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof111
 		}
 	st_case_111:
-		// line internal/scanner/scanner.go:19585
+		// line internal/scanner/scanner.go:19579
 		if lex.data[(lex.p)] == 10 {
 			goto tr166
 		}
@@ -21139,7 +21136,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof522
 		}
 	st_case_522:
-		// line internal/scanner/scanner.go:19607
+		// line internal/scanner/scanner.go:19601
 		if lex.data[(lex.p)] == 10 {
 			goto tr166
 		}
@@ -21213,7 +21210,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:19661
+		// line internal/scanner/scanner.go:19655
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr168
@@ -21245,7 +21242,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof524
 		}
 	st_case_524:
-		// line internal/scanner/scanner.go:19693
+		// line internal/scanner/scanner.go:19687
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr168
@@ -21295,7 +21292,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof525
 		}
 	st_case_525:
-		// line internal/scanner/scanner.go:19743
+		// line internal/scanner/scanner.go:19737
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr810
@@ -21339,7 +21336,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof112
 		}
 	st_case_112:
-		// line internal/scanner/scanner.go:19787
+		// line internal/scanner/scanner.go:19781
 		if lex.data[(lex.p)] == 10 {
 			goto tr168
 		}
@@ -21361,7 +21358,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof526
 		}
 	st_case_526:
-		// line internal/scanner/scanner.go:19809
+		// line internal/scanner/scanner.go:19803
 		if lex.data[(lex.p)] == 10 {
 			goto tr168
 		}
@@ -21415,7 +21412,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line internal/scanner/scanner.go:19853
+		// line internal/scanner/scanner.go:19847
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr814
@@ -21444,7 +21441,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof528
 		}
 	st_case_528:
-		// line internal/scanner/scanner.go:19882
+		// line internal/scanner/scanner.go:19876
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr814
@@ -21483,7 +21480,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof529
 		}
 	st_case_529:
-		// line internal/scanner/scanner.go:19921
+		// line internal/scanner/scanner.go:19915
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr819
@@ -21522,7 +21519,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof530
 		}
 	st_case_530:
-		// line internal/scanner/scanner.go:19960
+		// line internal/scanner/scanner.go:19954
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr814

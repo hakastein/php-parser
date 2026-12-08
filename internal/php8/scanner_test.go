@@ -1972,3 +1972,155 @@ EOT;
 
 	assert.DeepEqual(t, expected, actual)
 }
+
+func TestStringVarPropertyTail(t *testing.T) {
+	type tok struct {
+		ID  string
+		Val string
+	}
+
+	cases := []struct {
+		name string
+		src  string
+		want []tok
+	}{
+		{
+			name: "property_arrow_tail",
+			src:  `<?php "$o->name->x"`,
+			want: []tok{
+				{token.ID(int('"')).String(), `"`},
+				{token.T_VARIABLE.String(), `$o`},
+				{token.T_OBJECT_OPERATOR.String(), `->`},
+				{token.T_STRING.String(), `name`},
+				{token.T_ENCAPSED_AND_WHITESPACE.String(), `->x`},
+				{token.ID(int('"')).String(), `"`},
+			},
+		},
+		{
+			name: "nullsafe_property_arrow_tail",
+			src:  `<?php "$o?->name->x"`,
+			want: []tok{
+				{token.ID(int('"')).String(), `"`},
+				{token.T_VARIABLE.String(), `$o`},
+				{token.T_NULLSAFE_OBJECT_OPERATOR.String(), `?->`},
+				{token.T_STRING.String(), `name`},
+				{token.T_ENCAPSED_AND_WHITESPACE.String(), `->x`},
+				{token.ID(int('"')).String(), `"`},
+			},
+		},
+		{
+			name: "property_nullsafe_tail",
+			src:  `<?php "$o->a?->b"`,
+			want: []tok{
+				{token.ID(int('"')).String(), `"`},
+				{token.T_VARIABLE.String(), `$o`},
+				{token.T_OBJECT_OPERATOR.String(), `->`},
+				{token.T_STRING.String(), `a`},
+				{token.T_ENCAPSED_AND_WHITESPACE.String(), `?->b`},
+				{token.ID(int('"')).String(), `"`},
+			},
+		},
+		{
+			name: "property_index_tail",
+			src:  `<?php "$o->name[0]"`,
+			want: []tok{
+				{token.ID(int('"')).String(), `"`},
+				{token.T_VARIABLE.String(), `$o`},
+				{token.T_OBJECT_OPERATOR.String(), `->`},
+				{token.T_STRING.String(), `name`},
+				{token.T_ENCAPSED_AND_WHITESPACE.String(), `[0]`},
+				{token.ID(int('"')).String(), `"`},
+			},
+		},
+		{
+			name: "property_without_tail",
+			src:  `<?php "$o->name"`,
+			want: []tok{
+				{token.ID(int('"')).String(), `"`},
+				{token.T_VARIABLE.String(), `$o`},
+				{token.T_OBJECT_OPERATOR.String(), `->`},
+				{token.T_STRING.String(), `name`},
+				{token.ID(int('"')).String(), `"`},
+			},
+		},
+		{
+			name: "index_arrow_tail",
+			src:  `<?php "$a[0]->x"`,
+			want: []tok{
+				{token.ID(int('"')).String(), `"`},
+				{token.T_VARIABLE.String(), `$a`},
+				{token.ID(int('[')).String(), `[`},
+				{token.T_NUM_STRING.String(), `0`},
+				{token.ID(int(']')).String(), `]`},
+				{token.T_ENCAPSED_AND_WHITESPACE.String(), `->x`},
+				{token.ID(int('"')).String(), `"`},
+			},
+		},
+		{
+			name: "tail_followed_by_curly_chain",
+			src:  `<?php "$o->a->b {$o->c->d}"`,
+			want: []tok{
+				{token.ID(int('"')).String(), `"`},
+				{token.T_VARIABLE.String(), `$o`},
+				{token.T_OBJECT_OPERATOR.String(), `->`},
+				{token.T_STRING.String(), `a`},
+				{token.T_ENCAPSED_AND_WHITESPACE.String(), `->b `},
+				{token.T_CURLY_OPEN.String(), `{`},
+				{token.T_VARIABLE.String(), `$o`},
+				{token.T_OBJECT_OPERATOR.String(), `->`},
+				{token.T_STRING.String(), `c`},
+				{token.T_OBJECT_OPERATOR.String(), `->`},
+				{token.T_STRING.String(), `d`},
+				{token.ID(int('}')).String(), `}`},
+				{token.ID(int('"')).String(), `"`},
+			},
+		},
+		{
+			name: "heredoc_property_arrow_tail",
+			src:  "<?php <<<EOT\n$o->name->x\nEOT;",
+			want: []tok{
+				{token.T_START_HEREDOC.String(), "<<<EOT\n"},
+				{token.T_VARIABLE.String(), `$o`},
+				{token.T_OBJECT_OPERATOR.String(), `->`},
+				{token.T_STRING.String(), `name`},
+				{token.T_ENCAPSED_AND_WHITESPACE.String(), "->x\n"},
+				{token.T_END_HEREDOC.String(), `EOT`},
+				{token.ID(int(';')).String(), `;`},
+			},
+		},
+		{
+			name: "backquote_property_arrow_tail",
+			src:  "<?php `$o->name->x`",
+			want: []tok{
+				{token.ID(int('`')).String(), "`"},
+				{token.T_VARIABLE.String(), `$o`},
+				{token.T_OBJECT_OPERATOR.String(), `->`},
+				{token.T_STRING.String(), `name`},
+				{token.T_ENCAPSED_AND_WHITESPACE.String(), `->x`},
+				{token.ID(int('`')).String(), "`"},
+			},
+		},
+	}
+
+	config := conf.Config{
+		Version: &version.Version{
+			Major: 8,
+			Minor: 0,
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			lexer := NewLexer([]byte(tc.src), config)
+			var actual []tok
+			for {
+				tkn := lexer.Lex()
+				if tkn.ID == 0 {
+					break
+				}
+				actual = append(actual, tok{ID: tkn.ID.String(), Val: string(tkn.Value)})
+			}
+			assert.DeepEqual(t, tc.want, actual)
+		})
+	}
+}
