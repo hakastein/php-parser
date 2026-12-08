@@ -32,6 +32,33 @@ func TestReadonlyTokens(t *testing.T) {
 	suite.Run()
 }
 
+func TestReadonlyFunctionTokens(t *testing.T) {
+	suite := tester.NewLexerTokenStructTestSuite(t)
+	suite.UsePHP8()
+	suite.Code = `<?php function readonly() {} readonly(); \N\readonly(); namespace\readonly();`
+	suite.Expected = []*token.Token{
+		{ID: token.T_FUNCTION, Value: []byte("function")},
+		{ID: token.T_READONLY, Value: []byte("readonly")},
+		{ID: '(', Value: []byte("(")},
+		{ID: ')', Value: []byte(")")},
+		{ID: '{', Value: []byte("{")},
+		{ID: '}', Value: []byte("}")},
+		{ID: token.T_READONLY, Value: []byte("readonly")},
+		{ID: '(', Value: []byte("(")},
+		{ID: ')', Value: []byte(")")},
+		{ID: ';', Value: []byte(";")},
+		{ID: token.T_NAME_FULLY_QUALIFIED, Value: []byte(`\N\readonly`)},
+		{ID: '(', Value: []byte("(")},
+		{ID: ')', Value: []byte(")")},
+		{ID: ';', Value: []byte(";")},
+		{ID: token.T_NAME_RELATIVE, Value: []byte(`namespace\readonly`)},
+		{ID: '(', Value: []byte("(")},
+		{ID: ')', Value: []byte(")")},
+		{ID: ';', Value: []byte(";")},
+	}
+	suite.Run()
+}
+
 func TestNumberTokens(t *testing.T) {
 	suite := tester.NewLexerTokenStructTestSuite(t)
 	suite.UsePHP8()

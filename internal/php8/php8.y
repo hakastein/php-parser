@@ -879,6 +879,7 @@ function_declaration_statement:
 /* `exit`, `die` and `clone` name functions in stubs of the standard library */
 function_name:
         identifier      { $$ = $1 }
+    |   T_READONLY      { $$ = $1 }
     |   T_EXIT          { $$ = $1 }
     |   T_CLONE         { $$ = $1 }
 ;
@@ -915,8 +916,11 @@ class_modifier:
 ;
 
 class_declaration_statement:
-    optional_attributes optional_class_modifiers
-    T_CLASS identifier extends_from implements_list '{' class_statement_list '}'
+        optional_class_modifiers
+        T_CLASS identifier extends_from implements_list '{' class_statement_list '}'
+            { $$ = yylex.(*Parser).builder.NewClass(nil, $1, $2, $3, $4, $5, $6, $7, $8) }
+    |   attributes optional_class_modifiers
+        T_CLASS identifier extends_from implements_list '{' class_statement_list '}'
             { $$ = yylex.(*Parser).builder.NewClass($1, $2, $3, $4, $5, $6, $7, $8, $9) }
 ;
 
@@ -2787,6 +2791,19 @@ function_call:
                 $$ = &ast.ExprFunctionCall{
                     Position: yylex.(*Parser).builder.Pos.NewNodesPosition($1, $2),
                     Function:            $1,
+                    OpenParenthesisTkn:  $2.(*ArgumentList).OpenParenthesisTkn,
+                    Args:                $2.(*ArgumentList).Arguments,
+                    SeparatorTkns:       $2.(*ArgumentList).SeparatorTkns,
+                    EllipsisTkn:         $2.(*ArgumentList).EllipsisTkn,
+                    CloseParenthesisTkn: $2.(*ArgumentList).CloseParenthesisTkn,
+                }
+            }
+    |   T_READONLY argument_list
+            {
+                fn := yylex.(*Parser).builder.NewName($1)
+                $$ = &ast.ExprFunctionCall{
+                    Position: yylex.(*Parser).builder.Pos.NewNodesPosition(fn, $2),
+                    Function:            fn,
                     OpenParenthesisTkn:  $2.(*ArgumentList).OpenParenthesisTkn,
                     Args:                $2.(*ArgumentList).Arguments,
                     SeparatorTkns:       $2.(*ArgumentList).SeparatorTkns,

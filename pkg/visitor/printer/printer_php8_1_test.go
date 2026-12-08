@@ -139,3 +139,16 @@ func TestEnumCaseSemiReservedNamePHP81(t *testing.T) {
 enum Foo { case Default; case List = 1; }
 `)
 }
+
+func TestReadonlyAsFunctionNamePHP81(t *testing.T) {
+	tester.NewParserPrintTestSuite(t).UsePHP8().Run(`<?php
+function readonly() {}
+readonly();
+\N\readonly();
+namespace\readonly();
+readonly class C {
+    public readonly int $x;
+    public readonly (A&B)|C $y;
+}
+`)
+}
